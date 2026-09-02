@@ -7,7 +7,7 @@ is parked for want of analysis.
 A shareable version of this document lives at
 <https://claude.ai/code/artifact/7e8688fe-22df-41e0-9658-f3838177f593>.
 
-**Counts:** 6 blocked on Santiago · 1 decision · 8 builds · 3 watching.
+**Counts:** 6 blocked on Santiago · 1 decision · 13 builds · 3 watching.
 
 ---
 
@@ -153,6 +153,48 @@ screens read the earlier ones, so entering out of order leaves dropdowns empty.
 
 8. **Air beds** — levels 1–3 above a named ground row, e.g. `E3-01-1`. None exist.
 9. **Bed compositions** — substrate materials first, then the percentage mix per bed.
+
+---
+
+## Mobile — **build**
+
+Santiago's standing ask: the app works on a phone and looks decent, and it is
+not finished. Reviewed at 390 px (iPhone 13) with
+`node scripts/test/shotmobile.mjs <dir>`, which also reports which elements
+run past the viewport.
+
+The good news first: the page body does **not** scroll sideways, cards stack
+two-up sensibly, and no module throws. What is wrong is specific.
+
+### MOB-1 · The menu button sits on top of the page icon
+
+At phone width `PageShell`'s icon tile and the drawer's hamburger occupy the
+same corner and overlap. It is the first thing on every screen.
+
+### MOB-2 · Two overlays at once on launch
+
+The sidebar drawer opens over the content *and* the loading splash draws on top
+of it, so the first frame on a phone is the nursery's own screen behind two
+layers of chrome. The drawer should start closed on a small viewport.
+
+### MOB-3 · KPI tiles leave a hole
+
+`min-h-[128px]` with `justify-between` was sized for a wide tile. Narrow, the
+label wraps to two lines ("TREATMENTS (MONTH)"), the value sits at the top and
+the rest of the card is empty. The tiles need a phone-width layout, not a
+squeezed desktop one.
+
+### MOB-4 · The tab bar clips with no affordance
+
+Production's seven tabs and Accounting's nine scroll horizontally, but nothing
+says so — "Task…" is simply cut at the edge. Needs a fade or a scroll cue, and
+the active tab should be scrolled into view when the page opens.
+
+### MOB-5 · Twelve elements run past the viewport
+
+Up to 143 px past it — the dashboard's header row, and SVG content inside the
+charts. They are clipped rather than scrollable, so the right-hand end of a
+chart is unreachable on a phone. `shotmobile.mjs` lists the offenders.
 
 ---
 
