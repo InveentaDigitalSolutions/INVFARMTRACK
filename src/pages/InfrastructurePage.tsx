@@ -546,7 +546,7 @@ export default function InfrastructurePage() {
                   <Badge variant="blue">{String(r.shape ?? "—")}</Badge>
                 ) },
                 { key: "widthCm", label: "Width", render: (r) => (
-                  <span className="font-mono tabular-nums text-navy-700">
+                  <span className="tabular-nums text-navy-700">
                     {r.widthCm ? `${r.widthCm} cm` : "—"}
                   </span>
                 ) },

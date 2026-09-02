@@ -1,3 +1,4 @@
+import { Scale } from "lucide-react";
 /**
  * Can each variety cover what was promised?
  *
@@ -15,6 +16,7 @@
 import { useMemo } from "react";
 import { useRecords } from "../hooks/useRecords";
 import { varietyCoverage } from "../services/varietySupply";
+import EmptyState from "./EmptyState";
 
 interface PlantingRow { id: string; bed?: string; plant?: string; date?: string; current?: boolean }
 interface CountRow { id: string; bed?: string; plant?: string; week?: number; counted?: number }
@@ -103,9 +105,11 @@ export default function VarietyFulfilment() {
       )}
 
       {rows.length === 0 ? (
-        <p className="text-[12px] text-navy-400 py-8 text-center">
-          Nothing to compare yet. Record a pruning estimate or import a customer forecast.
-        </p>
+        <EmptyState
+          icon={Scale}
+          title="Nothing to compare yet"
+          hint="Record a pruning estimate, or import a customer forecast."
+        />
       ) : (
         <>
           <div className="space-y-2.5">

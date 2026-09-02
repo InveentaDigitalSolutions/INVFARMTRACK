@@ -88,6 +88,36 @@ npx power-apps add-data-source --non-interactive -a dataverse -t bv_<logicalname
 
 — the **logical** name, not the entity set.
 
+## The design system
+
+Navy and lime, Inter over Playfair, on sand. Four rules hold it together, and
+each replaced a version of the same drift — a component styled in isolation
+that quietly disagreed with the rest of the app.
+
+- **One face for figures: Inter with `tabular-nums`.** The same number used to
+  be set three ways — Playfair on a hero tile, Inter on a standard one,
+  monospace all through Accounting — and a KPI row put all three side by side.
+  `font-display` (Playfair) is now for page titles and the insight headline
+  only; it is a display face, and a figure that changes every refresh is not
+  display copy. Monospace is for **identifiers** — box ids, barcodes, invoice
+  and CAI numbers, bed names, account numbers — never for quantities.
+- **Money goes through `services/money.ts`.** `money()` always writes two
+  decimals; `moneyShort()` drops them for a tile. Never mix the two in one row:
+  the Accounting KPI strip read `$0.00` beside `L 0` for exactly that reason.
+  A figure the app could not work out renders as an em dash, not as zero.
+- **Cards have three tiers** (`Card`'s `tier` prop): `raised` — one per page at
+  most, the thing the page is about; `plain` — the default; `quiet` — grouped
+  rows, a hairline and no box, because a list of things is not a stack of
+  objects. Spending border, fill, radius and shadow uniformly flattens the page.
+- **Lime marks state, never decoration.** The active nav rail, the active tab's
+  underline, a hero sparkline's endpoint, a focus ring. Semantic colour is a
+  separate system: green, amber and red mean something, and `StatCard`'s `tone`
+  is the only way to reach them — never colour a card for variety.
+
+Empty panels use `EmptyState`: a mark, what is missing, why, and the screen
+that ends it. They used to be a grey sentence centred in a 180px box, and five
+of them stacked made an un-entered nursery look broken rather than new.
+
 ## Rules learned the hard way
 
 - **Act on rows by id, never by position.** A list can reload between the click

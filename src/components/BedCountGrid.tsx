@@ -14,9 +14,10 @@
  */
 
 import { useEffect, useMemo, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Filter} from "lucide-react";
 import { useRecords } from "../hooks/useRecords";
 import { useNurseryBeds } from "../hooks/useNurseryBeds";
+import EmptyState from "./EmptyState";
 
 interface BedCountRow {
   id: string;
@@ -341,16 +342,18 @@ export default function BedCountGrid({ onSaved }: BedCountGridProps = {}) {
         <div className="flex flex-wrap gap-x-5 gap-y-1.5 px-3 py-2 rounded-lg bg-sand-50 border border-sand-200">
           {byVariety.map(([v, qty]) => (
             <span key={v} className="text-[11px] text-navy-600">
-              {v} <span className="font-mono font-semibold text-navy-800 tabular-nums">{qty.toLocaleString()}</span>
+              {v} <span className="tabular-nums font-semibold text-navy-800">{qty.toLocaleString()}</span>
             </span>
           ))}
         </div>
       )}
 
       {rows.length === 0 ? (
-        <div className="text-[13px] text-navy-400 py-8 text-center">
-          No beds match. Clear the filters, or untick “planted only” to count empty beds.
-        </div>
+        <EmptyState
+          icon={Filter}
+          title="No beds match"
+          hint="Clear the filters, or untick “planted only” to count empty beds."
+        />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-sand-200">
           <table className="w-full text-[13px]">
@@ -375,7 +378,7 @@ export default function BedCountGrid({ onSaved }: BedCountGridProps = {}) {
                     <td className="px-3 py-1.5 text-navy-600 truncate max-w-[220px]">
                       {r.plant || <span className="text-navy-300">empty</span>}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono text-navy-400 tabular-nums">
+                    <td className="px-3 py-1.5 text-right text-navy-400 tabular-nums">
                       {r.estimated?.toLocaleString() ?? "—"}
                     </td>
                     <td className="px-3 py-1.5 text-right">

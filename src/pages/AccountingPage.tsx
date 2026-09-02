@@ -13,6 +13,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import { useFormModal, useConfirmDialog, withoutPending, withEdited } from "../hooks/useFormModal";
 import { useRecords } from "../hooks/useRecords";
 import { invoiceAmounts, invoiceStatus } from "../services/invoiceMath";
+import { money, moneyShort } from "../services/money";
 import { useExchangeRate } from "../hooks/useExchangeRate";
 import { accountingSummary } from "../services/accountingInsight";
 import MetricTile from "../components/MetricTile";
@@ -57,8 +58,13 @@ interface BankStatementLine {
  */
 const FX_HNL_USD_FALLBACK = 26.8667;
 
-const fmt = (a: number, c: Currency = "USD") =>
-  `${c === "USD" ? "$" : "L "}${a.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/**
+ * Kept as a local alias so the ~40 call sites below read unchanged; the rule
+ * now lives in services/money.ts and is shared with every other module. Half
+ * the KPI row used to bypass this and write `L ${n.toLocaleString()}` by hand,
+ * which silently dropped the cents.
+ */
+const fmt = (a: number, c: Currency = "USD") => money(a, c === "USD" ? "USD" : "HNL");
 const daysBetween = (a: string, b: string) =>
   Math.floor((new Date(b).getTime() - new Date(a).getTime()) / 86_400_000);
 /** The month key the P&L covers, e.g. "2026-08". Was pinned to April 2026. */
@@ -272,7 +278,7 @@ function AgingStrip({ buckets, color }: { buckets: ReturnType<typeof buildAging>
       {cells.map((c) => (
         <div key={c.label} className={`rounded-xl border ${c.tone} px-3 py-2.5`}>
           <p className="text-[10px] font-bold uppercase tracking-wider opacity-70">{c.label}</p>
-          <p className="text-[15px] font-bold mt-0.5 font-mono">{fmt(c.v)}</p>
+          <p className="text-[15px] font-bold mt-0.5 tabular-nums">{fmt(c.v)}</p>
           <p className="text-[10px] opacity-60 mt-0.5">{total > 0 ? `${Math.round((c.v / total) * 100)}% of ${color === "green" ? "AR" : "AP"}` : "0%"}</p>
         </div>
       ))}
@@ -453,13 +459,13 @@ export default function AccountingPage() {
               <h3 className="text-[14px] font-bold text-navy-900">Cash Position</h3>
               <Banknote className="w-4 h-4 text-navy-400" />
             </div>
-            <p className="text-[28px] font-bold text-navy-900 font-mono">{fmt(cashOnHandUSD)}</p>
+            <p className="text-[28px] font-bold text-navy-900 tabular-nums">{fmt(cashOnHandUSD)}</p>
             <p className="text-[11px] text-navy-400 mt-1">across {bankAccounts.length} accounts · USD-equivalent</p>
             <div className="mt-3 space-y-1.5">
               {bankAccounts.map((a) => (
                 <div key={a.id} className="flex items-center justify-between text-[12px]">
                   <span className="text-navy-600">{a.name}</span>
-                  <span className="font-mono font-semibold text-navy-800">{fmt(accountBalance(a), a.currency)}</span>
+                  <span className="tabular-nums font-semibold text-navy-800">{fmt(accountBalance(a), a.currency)}</span>
                 </div>
               ))}
             </div>
@@ -473,16 +479,16 @@ export default function AccountingPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Income</p>
-                <p className="text-[22px] font-bold text-green-700 font-mono">{fmt(monthIncomeUSD)}</p>
+                <p className="text-[22px] font-bold text-green-700 tabular-nums">{fmt(monthIncomeUSD)}</p>
               </div>
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Expenses</p>
-                <p className="text-[22px] font-bold text-red-600 font-mono">{fmt(monthExpensesUSD)}</p>
+                <p className="text-[22px] font-bold text-red-600 tabular-nums">{fmt(monthExpensesUSD)}</p>
               </div>
             </div>
             <div className="mt-3 pt-3 border-t border-sand-100">
               <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Net</p>
-              <p className={`text-[22px] font-bold font-mono ${monthIncomeUSD - monthExpensesUSD >= 0 ? "text-navy-900" : "text-red-600"}`}>
+              <p className={`text-[22px] font-bold tabular-nums ${monthIncomeUSD - monthExpensesUSD >= 0 ? "text-navy-900" : "text-red-600"}`}>
                 {fmt(monthIncomeUSD - monthExpensesUSD)}
               </p>
             </div>
@@ -504,7 +510,7 @@ export default function AccountingPage() {
                       <p className="font-semibold text-navy-800">{i.customer}</p>
                       <p className="text-[10px] text-navy-400 font-mono">{i.number} · due {i.dueDate}</p>
                     </div>
-                    <span className="font-mono font-bold text-red-600">{fmt(i.balance, i.currency)}</span>
+                    <span className="tabular-nums font-bold text-red-600">{fmt(i.balance, i.currency)}</span>
                   </li>
                 ))}
               </ul>
@@ -525,7 +531,7 @@ export default function AccountingPage() {
                       <p className="font-semibold text-navy-800">{b.supplier}</p>
                       <p className="text-[10px] text-navy-400 font-mono">{b.number} · due {b.dueDate}</p>
                     </div>
-                    <span className="font-mono font-bold text-red-600">{fmt(b.balance, b.currency)}</span>
+                    <span className="tabular-nums font-bold text-red-600">{fmt(b.balance, b.currency)}</span>
                   </li>
                 ))}
               </ul>
@@ -549,7 +555,7 @@ export default function AccountingPage() {
                     <p className="text-[10px] text-navy-400 font-mono">{p.date} · {p.bankAccount} · {p.method}</p>
                   </div>
                 </div>
-                <span className={`font-mono font-bold text-[13px] ${p.type === "Receipt" ? "text-green-700" : "text-red-600"}`}>
+                <span className={`tabular-nums font-bold text-[13px] ${p.type === "Receipt" ? "text-green-700" : "text-red-600"}`}>
                   {p.type === "Receipt" ? "+" : "−"}{fmt(p.amount, p.currency)}
                 </span>
               </div>
@@ -660,7 +666,7 @@ export default function AccountingPage() {
                 { key: "amount", label: "Amount", render: (r) => {
                   const sign = r.type === "Receipt" ? "+" : "−";
                   const cls = r.type === "Receipt" ? "text-green-700" : "text-red-600";
-                  return <span className={`font-mono font-semibold ${cls}`}>{sign}{fmt(r.amount as number, r.currency as Currency)}</span>;
+                  return <span className={`tabular-nums font-semibold ${cls}`}>{sign}{fmt(r.amount as number, r.currency as Currency)}</span>;
                 }},
                 { key: "reference", label: "Reference" },
                 { key: "method", label: "Method" },
@@ -698,7 +704,7 @@ export default function AccountingPage() {
                     <p className="text-[11px] text-navy-400 font-mono">{a.bank} · {a.accountNumber}</p>
                     <div className="mt-3 pt-3 border-t border-sand-100">
                       <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Balance</p>
-                      <p className="text-[20px] font-bold text-navy-900 font-mono mt-0.5">{fmt(bal, a.currency)}</p>
+                      <p className="text-[20px] font-bold text-navy-900 tabular-nums mt-0.5">{fmt(bal, a.currency)}</p>
                       <p className="text-[10px] text-navy-400 mt-0.5">opening {fmt(a.openingBalance, a.currency)}</p>
                     </div>
                   </div>
@@ -745,7 +751,7 @@ export default function AccountingPage() {
                 { key: "description", label: "Description" },
                 { key: "amount", label: "Amount", render: (r) => {
                   const a = r.amount as number;
-                  return <span className={`font-mono font-semibold ${a >= 0 ? "text-green-700" : "text-red-600"}`}>
+                  return <span className={`tabular-nums font-semibold ${a >= 0 ? "text-green-700" : "text-red-600"}`}>
                     {a >= 0 ? "+" : "−"}{fmt(Math.abs(a))}
                   </span>;
                 }},
@@ -800,17 +806,17 @@ export default function AccountingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
                 <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">ISV Collected (sales)</p>
-                <p className="text-[24px] font-bold text-green-700 font-mono mt-1">{fmt(isvCollected)}</p>
+                <p className="text-[24px] font-bold text-green-700 tabular-nums mt-1">{fmt(isvCollected)}</p>
                 <p className="text-[11px] text-navy-400 mt-1">15% on customer invoices</p>
               </div>
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
                 <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">ISV Paid (purchases)</p>
-                <p className="text-[24px] font-bold text-red-600 font-mono mt-1">{fmt(isvPaid)}</p>
+                <p className="text-[24px] font-bold text-red-600 tabular-nums mt-1">{fmt(isvPaid)}</p>
                 <p className="text-[11px] text-navy-400 mt-1">15% on supplier bills</p>
               </div>
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
                 <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Net Payable to SAR</p>
-                <p className={`text-[24px] font-bold font-mono mt-1 ${net >= 0 ? "text-navy-900" : "text-green-700"}`}>{fmt(Math.abs(net))}</p>
+                <p className={`text-[24px] font-bold tabular-nums mt-1 ${net >= 0 ? "text-navy-900" : "text-green-700"}`}>{fmt(Math.abs(net))}</p>
                 <p className="text-[11px] text-navy-400 mt-1">{net >= 0 ? "owed to SAR" : "credit (refundable)"}</p>
               </div>
             </div>
@@ -829,8 +835,8 @@ export default function AccountingPage() {
                       <td className="py-1.5 font-mono">{i.number}</td>
                       <td className="py-1.5">{i.customer}</td>
                       <td className="py-1.5">{i.date}</td>
-                      <td className="py-1.5 text-right font-mono">{fmt(i.subtotal, i.currency)}</td>
-                      <td className="py-1.5 text-right font-mono text-green-700">+{fmt(i.isv, i.currency)}</td>
+                      <td className="py-1.5 text-right tabular-nums">{fmt(i.subtotal, i.currency)}</td>
+                      <td className="py-1.5 text-right tabular-nums text-green-700">+{fmt(i.isv, i.currency)}</td>
                     </tr>
                   ))}
                   {bills.filter((b) => b.isv > 0).map((b) => (
@@ -838,8 +844,8 @@ export default function AccountingPage() {
                       <td className="py-1.5 font-mono">{b.number}</td>
                       <td className="py-1.5">{b.supplier}</td>
                       <td className="py-1.5">{b.date}</td>
-                      <td className="py-1.5 text-right font-mono">{fmt(b.subtotal, b.currency)}</td>
-                      <td className="py-1.5 text-right font-mono text-red-600">−{fmt(b.isv, b.currency)}</td>
+                      <td className="py-1.5 text-right tabular-nums">{fmt(b.subtotal, b.currency)}</td>
+                      <td className="py-1.5 text-right tabular-nums text-red-600">−{fmt(b.isv, b.currency)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -871,27 +877,27 @@ export default function AccountingPage() {
                 <div className="space-y-2 text-[12px]">
                   <div className="flex justify-between font-semibold text-green-700">
                     <span>Income</span>
-                    <span className="font-mono">{fmt(totalIncome)}</span>
+                    <span className="tabular-nums">{fmt(totalIncome)}</span>
                   </div>
                   {Object.entries(incomeByCustomer).map(([k, v]) => (
                     <div key={k} className="flex justify-between text-navy-600 pl-3 text-[11px]">
                       <span>· {k}</span>
-                      <span className="font-mono">{fmt(v)}</span>
+                      <span className="tabular-nums">{fmt(v)}</span>
                     </div>
                   ))}
                   <div className="flex justify-between font-semibold text-red-600 pt-2 border-t border-sand-100">
                     <span>Expenses</span>
-                    <span className="font-mono">{fmt(totalExpenses)}</span>
+                    <span className="tabular-nums">{fmt(totalExpenses)}</span>
                   </div>
                   {Object.entries(expensesByCategory).map(([k, v]) => (
                     <div key={k} className="flex justify-between text-navy-600 pl-3 text-[11px]">
                       <span>· {k}</span>
-                      <span className="font-mono">{fmt(v)}</span>
+                      <span className="tabular-nums">{fmt(v)}</span>
                     </div>
                   ))}
                   <div className="flex justify-between font-bold text-navy-900 pt-2 border-t-2 border-navy-200 text-[13px]">
                     <span>Net Income</span>
-                    <span className="font-mono">{fmt(totalIncome - totalExpenses)}</span>
+                    <span className="tabular-nums">{fmt(totalIncome - totalExpenses)}</span>
                   </div>
                 </div>
               </div>
@@ -903,19 +909,19 @@ export default function AccountingPage() {
                 <div className="space-y-2 text-[12px]">
                   <div className="flex justify-between font-semibold text-green-700">
                     <span>Money in (receipts)</span>
-                    <span className="font-mono">{fmt(monthIncomeUSD)}</span>
+                    <span className="tabular-nums">{fmt(monthIncomeUSD)}</span>
                   </div>
                   <div className="flex justify-between font-semibold text-red-600">
                     <span>Money out (payments + expenses)</span>
-                    <span className="font-mono">{fmt(monthExpensesUSD)}</span>
+                    <span className="tabular-nums">{fmt(monthExpensesUSD)}</span>
                   </div>
                   <div className="flex justify-between font-bold text-navy-900 pt-2 border-t border-sand-100">
                     <span>Net cash flow</span>
-                    <span className="font-mono">{fmt(monthIncomeUSD - monthExpensesUSD)}</span>
+                    <span className="tabular-nums">{fmt(monthIncomeUSD - monthExpensesUSD)}</span>
                   </div>
                   <div className="flex justify-between font-semibold text-navy-700 pt-2 border-t border-sand-100">
                     <span>Closing cash position</span>
-                    <span className="font-mono">{fmt(cashOnHandUSD)}</span>
+                    <span className="tabular-nums">{fmt(cashOnHandUSD)}</span>
                   </div>
                 </div>
               </div>
@@ -954,7 +960,7 @@ export default function AccountingPage() {
         />
         <MetricTile
           label="Owed to us"
-          value={`L ${acc.receivable.toLocaleString()}`}
+          value={money(acc.receivable, "HNL")}
           icon={DollarSign}
           tone={acc.overdueShare > 40 ? "bad" : acc.overdueShare > 0 ? "warn" : "good"}
           comparison={
@@ -966,17 +972,17 @@ export default function AccountingPage() {
         />
         <MetricTile
           label="Owed by us"
-          value={`L ${acc.payable.toLocaleString()}`}
+          value={money(acc.payable, "HNL")}
           icon={Wallet}
           context={{
             // Net is the figure a grower actually plans against.
             label: acc.net >= 0 ? "net in our favour" : "net against us",
-            value: `L ${Math.abs(acc.net).toLocaleString()}`,
+            value: money(Math.abs(acc.net), "HNL"),
           }}
         />
         <MetricTile
           label={`Spend in ${monthLabel.split(" ")[0]}`}
-          value={`L ${acc.expensesThisMonth.toLocaleString()}`}
+          value={money(acc.expensesThisMonth, "HNL")}
           icon={TrendingUp}
           series={acc.expenseSeries}
           comparison={
@@ -1005,14 +1011,14 @@ export default function AccountingPage() {
             <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
               <h4 className="text-[13px] font-semibold text-navy-900">How old the receivable is</h4>
               <p className="text-[11px] text-navy-400 mb-4">Open balance by days past due, in lempira</p>
-              <RankedBars rows={acc.ageing} format={(v) => `L ${v.toLocaleString()}`} showAverage={false} />
+              <RankedBars rows={acc.ageing} format={(v) => moneyShort(v, "HNL")} showAverage={false} />
             </div>
           )}
           {acc.byCategory.length > 0 && (
             <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
               <h4 className="text-[13px] font-semibold text-navy-900">Where the money went</h4>
               <p className="text-[11px] text-navy-400 mb-4">Expense by category this year</p>
-              <RankedBars rows={acc.byCategory} format={(v) => `L ${v.toLocaleString()}`} />
+              <RankedBars rows={acc.byCategory} format={(v) => moneyShort(v, "HNL")} />
             </div>
           )}
         </div>

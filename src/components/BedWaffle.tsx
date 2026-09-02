@@ -86,7 +86,7 @@ export default function BedWaffle({
               ))}
             </div>
 
-            <p className="font-display text-[26px] leading-none font-semibold text-navy-900 mt-3">
+            <p className="text-[26px] leading-none font-bold text-navy-900 tracking-[-0.025em] tabular-nums mt-3">
               {Math.round(field.occupancy * 100)}%
             </p>
             <p className="text-[11px] text-navy-400 mt-1">

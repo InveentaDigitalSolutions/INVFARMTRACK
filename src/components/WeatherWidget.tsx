@@ -211,10 +211,32 @@ export default function WeatherWidget({ compact = false, className = "" }: Weath
   }, []);
 
   if (loading) {
+    // Two of these render at once — the sidebar's compact chip and the
+    // dashboard's full panel — and both used to say "Loading weather...", so
+    // the app appeared to be loading the weather twice. The sidebar chip is
+    // the app's one weather indicator and keeps the words; the full panel
+    // waits as a skeleton of the shape it is about to become.
+    if (compact) {
+      return (
+        <div className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-sand-50 ${className}`}>
+          <div className="w-3 h-3 rounded-full border border-navy-300 border-t-lime-400 animate-spin" />
+          <span className="text-[11px] text-navy-400">Loading weather…</span>
+        </div>
+      );
+    }
     return (
-      <div className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-sand-50 ${className}`}>
-        <div className="w-3 h-3 rounded-full border border-navy-300 border-t-lime-400 animate-spin" />
-        <span className="text-[11px] text-navy-400">Loading weather...</span>
+      <div
+        className={`card-surface bg-white rounded-xl border border-sand-200 p-4 ${className}`}
+        aria-busy="true"
+        aria-label="Loading weather"
+      >
+        <div className="animate-pulse flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-sand-100 shrink-0" />
+          <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="h-2.5 w-28 rounded bg-sand-100" />
+            <div className="h-2 w-40 rounded bg-sand-100" />
+          </div>
+        </div>
       </div>
     );
   }

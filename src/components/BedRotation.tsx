@@ -1,3 +1,4 @@
+import { LayoutGrid } from "lucide-react";
 /**
  * What each bed has held over the past year.
  *
@@ -13,6 +14,7 @@ import { useRecords } from "../hooks/useRecords";
 import { useNurseryBeds } from "../hooks/useNurseryBeds";
 import { occupancies, rotationSummary, spanFraction } from "../services/bedRotation";
 import Badge from "./Badge";
+import EmptyState from "./EmptyState";
 
 interface PlantingRow {
   id: string;
@@ -86,9 +88,11 @@ export default function BedRotation() {
 
   if (fields.length === 0) {
     return (
-      <div className="text-[13px] text-navy-400 py-8 text-center">
-        No beds yet. Add them under Infrastructure and their history will appear here.
-      </div>
+      <EmptyState
+        icon={LayoutGrid}
+        title="No beds yet"
+        hint="Add them under Infrastructure and their history appears here."
+      />
     );
   }
 

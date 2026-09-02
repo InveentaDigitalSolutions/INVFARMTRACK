@@ -377,7 +377,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
             >
               <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: val.fill }} />
               <span className="text-navy-600">{val.label}</span>
-              <span className="text-navy-400 font-mono">({stats[key]})</span>
+              <span className="text-navy-400 tabular-nums">({stats[key]})</span>
             </button>
           ))}
         </div>

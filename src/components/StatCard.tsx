@@ -31,6 +31,18 @@ interface StatCardProps {
   tone?: Tone;
   /** One card per row, at most: the metric the page is actually about. */
   variant?: "default" | "hero";
+  /**
+   * Where the figure has been — oldest first. Drawn under the value so the
+   * number has a past without needing a second chart. Fewer than two real
+   * points draws nothing rather than a flat line that claims steadiness.
+   */
+  spark?: number[];
+  /**
+   * A state the figure is in, when that state is the point: "1 overdue",
+   * "3 beds short". Takes its colour from `tone`, so it can only ever say
+   * something the tone already agrees with.
+   */
+  chip?: string;
   /** Grid placement from the parent — e.g. "xl:col-span-2" for a hero. */
   className?: string;
 
@@ -40,6 +52,43 @@ interface StatCardProps {
   /** @deprecated Use `delta`. */
   trend?: { value: string; positive: boolean };
 }
+
+/**
+ * The accent, used as a mark rather than as decoration: lime is the endpoint
+ * of the hero's trend and nothing else on the tile. Everywhere the figure is
+ * merely context, the line stays neutral so it does not compete.
+ */
+function Spark({ values, stroke, fill }: { values: number[]; stroke: string; fill?: string }) {
+  const pts = values.filter((v) => Number.isFinite(v));
+  // Two points is the minimum that can show direction; one draws nothing
+  // rather than a flat line, which would claim a steadiness we cannot see.
+  if (pts.length < 2) return null;
+
+  const max = Math.max(...pts);
+  const min = Math.min(...pts);
+  const span = max - min || 1;
+  const x = (i: number) => (i / (pts.length - 1)) * 100;
+  const y = (v: number) => 22 - ((v - min) / span) * 19;
+
+  const line = pts.map((v, i) => `${i === 0 ? "M" : "L"}${x(i)},${y(v)}`).join(" ");
+
+  return (
+    <svg viewBox="0 0 100 24" preserveAspectRatio="none"
+         className="w-full h-[22px] mt-2 shrink-0" aria-hidden="true">
+      {fill && <path d={`${line} L100,24 L0,24 Z`} fill={fill} opacity={0.18} />}
+      <path d={line} fill="none" stroke={stroke} strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(pts.length - 1)} cy={y(pts[pts.length - 1])} r={2.4} fill={stroke} />
+    </svg>
+  );
+}
+
+const chipStyles: Record<Tone, string> = {
+  neutral: "bg-sand-100 text-navy-500",
+  positive: "bg-green-50 text-green-700",
+  warning: "bg-amber-50 text-amber-600",
+  critical: "bg-red-50 text-red-600",
+};
 
 const toneStyles: Record<Tone, { icon: string; wrap: string }> = {
   neutral: { icon: "text-navy-400", wrap: "bg-sand-100 ring-sand-200" },
@@ -81,6 +130,8 @@ export default function StatCard({
   delta,
   tone = "neutral",
   variant = "default",
+  spark,
+  chip,
   className = "",
   trend,
 }: StatCardProps) {
@@ -91,7 +142,7 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-5 flex flex-col justify-between min-h-[132px] ${className}`}>
+      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-4 flex flex-col justify-between min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-[10px] text-white/55 font-semibold uppercase tracking-[0.14em]">
             {label}
@@ -100,15 +151,22 @@ export default function StatCard({
         </div>
 
         <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1 mt-2">
-          <p className="font-display text-[38px] leading-none font-semibold text-white tracking-tight shrink-0">
+          <p className="text-[32px] leading-none font-bold text-white tracking-[-0.025em] tabular-nums shrink-0">
             {value}
           </p>
           {resolved && <DeltaPill delta={resolved} onDark />}
         </div>
 
-        {context && (
-          <p className="text-[11px] text-white/55 mt-2 truncate">{context}</p>
-        )}
+        {spark && <Spark values={spark} stroke="#c4d93e" fill="#c4d93e" />}
+
+        <div className="flex items-center gap-2 mt-2 min-w-0">
+          {context && <p className="text-[11px] text-white/55 truncate">{context}</p>}
+          {chip && (
+            <span className="ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-lime-300">
+              {chip}
+            </span>
+          )}
+        </div>
       </div>
     );
   }
@@ -116,7 +174,7 @@ export default function StatCard({
   const t = toneStyles[tone];
 
   return (
-    <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-4 flex flex-col justify-between min-h-[132px] hover:shadow-sm transition-shadow ${className}`}>
+    <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-4 flex flex-col justify-between min-h-[128px] hover:shadow-sm transition-shadow ${className}`}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[10px] text-navy-400 font-semibold uppercase tracking-[0.14em] leading-tight">
           {label}
@@ -130,11 +188,26 @@ export default function StatCard({
       </div>
 
       <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 mt-2">
-        <p className="text-[26px] leading-none font-bold text-navy-900 tracking-tight shrink-0">{value}</p>
+        <p className="text-[26px] leading-none font-bold text-navy-900 tracking-[-0.025em] tabular-nums shrink-0">{value}</p>
         {resolved && <DeltaPill delta={resolved} />}
       </div>
 
-      <p className="text-[11px] text-navy-400 mt-2 truncate">{context ?? " "}</p>
+      {/* Muted on purpose: on a standard tile the figure is the point and
+          the trend is only context. Lime stays reserved for the hero. */}
+      {spark && (
+        <span className="block text-navy-300">
+          <Spark values={spark} stroke="currentColor" />
+        </span>
+      )}
+
+      <div className="flex items-center gap-2 mt-2 min-w-0">
+        <p className="text-[11px] text-navy-400 truncate">{context ?? " "}</p>
+        {chip && (
+          <span className={`ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full ${chipStyles[tone]}`}>
+            {chip}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

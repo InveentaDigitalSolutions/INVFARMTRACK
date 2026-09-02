@@ -14,10 +14,11 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Boxes, ClipboardCheck, TrendingDown, Percent } from "lucide-react";
+import { Boxes, ClipboardCheck, TrendingDown, Percent, Scale} from "lucide-react";
 import { useRecords } from "../hooks/useRecords";
 import MetricTile from "./MetricTile";
 import RankedBars from "./RankedBars";
+import EmptyState from "./EmptyState";
 import {
   weeklySupply, shortfallByVariety, countedShare,
   type WeekSupply,
@@ -111,9 +112,11 @@ export default function AvailabilityOverview() {
           A hatched bar rests on the pruning estimate rather than a count
         </p>
         {weeks.length === 0 ? (
-          <p className="text-[12px] text-navy-400 py-8 text-center">
-            Nothing to compare yet. Count a week, or import a customer forecast.
-          </p>
+          <EmptyState
+            icon={Scale}
+            title="Nothing to compare yet"
+            hint="Count a week, or import a customer forecast."
+          />
         ) : (
           <SupplyChart weeks={weeks} />
         )}

@@ -1,6 +1,6 @@
 # Backlog
 
-What is open, as of **2026-08-31**. Items are grouped by whether they need a
+What is open, as of **2026-09-03**. Items are grouped by whether they need a
 decision, a build, or something entered. Anything here is understood — nothing
 is parked for want of analysis.
 
@@ -309,6 +309,43 @@ rather than reports. Worth saying so on the screen, or replacing once the
 irrigation layout is recorded.
 
 ---
+
+## Closed 2026-09-03 — a design pass
+
+Reviewed against the five references Santiago shared (21st.dev, godly.design,
+awwwards, glaido, aiautomationsociety). The write-up, with Now/Proposed
+specimens, is at
+<https://claude.ai/code/artifact/c0e9b655-928d-46f3-a336-0d3edfa04aa6>.
+The rules it settled now live in `CLAUDE.md` under **The design system**.
+
+- **One face for figures.** The same number was set three ways — Playfair on a
+  hero tile, Inter on a standard one, monospace throughout Accounting — and the
+  KPI row put all three side by side. Every quantity is now Inter with
+  `tabular-nums`; monospace is reserved for identifiers.
+- **One money formatter** (`services/money.ts`, `npm run test:money`). Half the
+  Accounting KPI row bypassed the page's own `fmt` and wrote
+  `L ${n.toLocaleString()}` by hand, which dropped the cents — so the row read
+  `$0.00` beside `L 0`. An amount the app cannot work out now renders as an em
+  dash rather than as zero.
+- **`EmptyState`**, adopted across eleven panels. They were a grey sentence
+  centred in a ~180px box; five stacked on the Dashboard made an un-entered
+  nursery look broken rather than new. Each now names the screen that ends it.
+- **Card tiers** — `raised` / `plain` / `quiet` on `Card`. One border and one
+  radius on every surface meant nothing read as more important than anything
+  else.
+- **The tab bar** is a lime underline with counts beside each label, sliding on
+  the same `layoutId` the sidebar rail uses. A tab reading `0` says where the
+  data is missing before it is clicked.
+- **KPI tiles** take an optional sparkline and a state chip, and lost some
+  padding.
+- **Settings** runs the full width like every other module, and the "coming
+  soon" placeholder with its four preview cards for features that do not exist
+  is gone. The data-source panel is the page.
+- **The weather said "Loading weather…" twice at once** — the sidebar chip and
+  the dashboard panel. The chip keeps the words; the panel waits as a skeleton.
+
+Not touched: dark mode, which was rebuilt on 2 September and wants its own look
+now these have landed.
 
 ## Closed 2026-08-29
 

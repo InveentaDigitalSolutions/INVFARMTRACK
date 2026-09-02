@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { PackageSearch, FlaskConical, Wallet, TriangleAlert, Layers } from "lucide-react";
+import { PackageSearch, FlaskConical, Wallet, TriangleAlert, Layers, Package} from "lucide-react";
 import PageShell from "../components/PageShell";
 import TabBar from "../components/TabBar";
 import DataTable from "../components/DataTable";
@@ -13,6 +13,7 @@ import { useFormModal, useConfirmDialog, withoutPending, withEdited } from "../h
 import { useRecords } from "../hooks/useRecords";
 import { stockLevels, lowStock, direction, type Movement } from "../services/stock";
 import type { InputsRow } from "../services/rowTypes.generated";
+import EmptyState from "../components/EmptyState";
 
 /** Lempira, the way Accounting writes it, so one number reads like the next. */
 const lempira = (v: number) =>
@@ -240,15 +241,17 @@ export default function InventoryPage() {
                 Summed from every movement recorded — materials and inputs together
               </p>
               {levels.length === 0 ? (
-                <p className="text-[12px] text-navy-400 py-8 text-center">
-                  Nothing recorded yet. Add a material, then record what was received.
-                </p>
+                <EmptyState
+                  icon={Package}
+                  title="Nothing recorded yet"
+                  hint="Add a material, then record what was received."
+                />
               ) : (
                 <DataTable
                   columns={[
                     { key: "item", label: "Item" },
                     { key: "onHand", label: "On Hand", render: (r) => (
-                      <span className={`font-mono tabular-nums ${(r.onHand as number) < 0 ? "text-red-600 font-semibold" : ""}`}>
+                      <span className={`tabular-nums ${(r.onHand as number) < 0 ? "text-red-600 font-semibold" : ""}`}>
                         {(r.onHand as number).toLocaleString()}
                       </span>
                     ) },
@@ -256,7 +259,7 @@ export default function InventoryPage() {
                     { key: "issued", label: "Issued" },
                     { key: "value", label: "Value", render: (r) => r.value === undefined
                       ? <span className="text-navy-300">—</span>
-                      : <span className="font-mono tabular-nums">{(r.value as number).toLocaleString()}</span> },
+                      : <span className="tabular-nums">{(r.value as number).toLocaleString()}</span> },
                     { key: "lastMoved", label: "Last Moved" },
                   ]}
                   data={levels as unknown as Record<string, unknown>[]}

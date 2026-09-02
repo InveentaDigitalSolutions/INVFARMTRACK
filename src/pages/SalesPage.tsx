@@ -9,6 +9,7 @@ import {
   Truck,
   Plus,
   ArrowRight,
+  Filter
 } from "lucide-react";
 import PageShell from "../components/PageShell";
 import TabBar from "../components/TabBar";
@@ -32,6 +33,7 @@ import { portDistanceKm, type PortRow } from "../services/portPicker";
 import { formatKm } from "../services/geo";
 import { toGrid, toRecords, weeksIn, type ForecastRecord, type ForecastRow } from "../services/demandForecast";
 import type { CustomersRow, OrdersRow, PackingRow, ShipmentsRow } from "../services/rowTypes.generated";
+import EmptyState from "../components/EmptyState";
 import {
   assembleShipments, matchesShipment, nextStatus,
   SHIPMENT_FLOW, type Shipment,
@@ -410,9 +412,7 @@ export default function SalesPage() {
                 </p>
               </div>
             ) : visibleShipments.length === 0 ? (
-              <p className="text-[12px] text-navy-400 py-8 text-center">
-                No shipment matches that filter.
-              </p>
+              <EmptyState icon={Filter} title="No shipment matches that filter" />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {visibleShipments.map((s) => {
@@ -627,7 +627,7 @@ export default function SalesPage() {
                   <div className="flex items-end justify-between gap-2 h-36">
                     {totals.map((v, i) => (
                       <div key={labels[i]} className="flex-1 flex flex-col items-center gap-1.5">
-                        <span className="text-[10px] font-mono font-semibold text-navy-700">
+                        <span className="text-[10px] tabular-nums font-semibold text-navy-700">
                           {v > 0 ? v.toLocaleString() : "—"}
                         </span>
                         <div
@@ -688,14 +688,14 @@ export default function SalesPage() {
                         {forecastWeeks.map((w) => {
                           const wk = `wk${w}`;
                           return (
-                            <td key={wk} className={`px-3 py-2 text-center font-mono ${
+                            <td key={wk} className={`px-3 py-2 text-center tabular-nums ${
                               (row[wk] as number) > 0 ? "text-navy-800 font-medium" : "text-navy-200"
                             }`}>
                               {(row[wk] as number) > 0 ? (row[wk] as number).toLocaleString() : "—"}
                             </td>
                           );
                         })}
-                        <td className="px-3 py-2 text-center font-mono font-bold text-navy-900 bg-lime-50/30">
+                        <td className="px-3 py-2 text-center tabular-nums font-bold text-navy-900 bg-lime-50/30">
                           {((row.total as number) || 0).toLocaleString()}
                         </td>
                       </tr>
@@ -707,12 +707,12 @@ export default function SalesPage() {
                       {forecastWeeks.map((w) => {
                         const wk = `wk${w}`;
                         return (
-                          <td key={wk} className="px-3 py-2 text-center font-mono font-bold text-navy-900">
+                          <td key={wk} className="px-3 py-2 text-center tabular-nums font-bold text-navy-900">
                             {forecastData.reduce((s, r) => s + ((r[wk] as number) || 0), 0).toLocaleString()}
                           </td>
                         );
                       })}
-                      <td className="px-3 py-2 text-center font-mono font-bold text-lime-700 bg-lime-50/50">
+                      <td className="px-3 py-2 text-center tabular-nums font-bold text-lime-700 bg-lime-50/50">
                         {forecastData.reduce((s, r) => s + ((r.total as number) || 0), 0).toLocaleString()}
                       </td>
                     </tr>
@@ -852,7 +852,7 @@ export default function SalesPage() {
                   const km = portDistanceKm(ports as PortRow[], r.name);
                   return km === null
                     ? <span className="text-navy-300">—</span>
-                    : <span className="font-mono tabular-nums text-navy-600">{formatKm(km)}</span>;
+                    : <span className="tabular-nums text-navy-600">{formatKm(km)}</span>;
                 } },
                 { key: "active", label: "Shipping there", render: (r) => (
                   <Badge variant={r.active === false ? "gray" : "green"}>

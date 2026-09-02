@@ -22,6 +22,7 @@ import ShadehouseView from "../components/ShadehouseView";
 import InsightPanel, { deriveShadehouseInsight } from "../components/InsightPanel";
 import BedWaffle from "../components/BedWaffle";
 import WeatherWidget from "../components/WeatherWidget";
+import EmptyState from "../components/EmptyState";
 import { useExchangeRate, type ExchangeRateRow } from "../hooks/useExchangeRate";
 import RateHistoryChart from "../components/RateHistoryChart";
 import { useDashboardMetrics } from "../hooks/useDashboardMetrics";
@@ -344,9 +345,11 @@ export default function DashboardPage() {
           {m.months.some((x) => x.value > 0) ? (
             <MiniBarChart data={m.months} max={Math.max(...m.months.map((x) => x.value), 1)} />
           ) : (
-            <p className="text-[12px] text-navy-400 py-8 text-center">
-              No harvests recorded in the last six months.
-            </p>
+            <EmptyState
+              icon={Scissors}
+              title="No harvests recorded in the last six months"
+              hint="Record a cut under Production → Harvest."
+            />
           )}
         </motion.div>
 
@@ -360,9 +363,12 @@ export default function DashboardPage() {
             Attributed through the bed each cut came from
           </p>
           {m.byVariety.length === 0 ? (
-            <p className="text-[12px] text-navy-400 py-8 text-center">
-              Nothing to attribute yet — harvests appear here once their beds have a planting.
-            </p>
+            <EmptyState
+              icon={Sprout}
+              title="Nothing to attribute yet"
+              detail="A cut is attributed through the bed it came from."
+              hint="Plant a bed under Production."
+            />
           ) : (
           <div className="flex items-center gap-4">
             <DonutChart
@@ -377,7 +383,7 @@ export default function DashboardPage() {
                 <div key={h.name} className="flex items-center gap-2 text-[11px]">
                   <div className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: VARIETY_COLORS[i % VARIETY_COLORS.length] }} />
                   <span className="flex-1 text-navy-700 truncate">{h.name}</span>
-                  <span className="text-navy-400 font-mono">{h.value.toLocaleString()}</span>
+                  <span className="text-navy-400 tabular-nums">{h.value.toLocaleString()}</span>
                   <span className="text-navy-300 w-8 text-right">{Math.round((h.value / total) * 100)}%</span>
                 </div>
               );})}
@@ -399,9 +405,11 @@ export default function DashboardPage() {
             Attributed through the bed each cut came from
           </p>
           {m.byField.length === 0 ? (
-            <p className="text-[12px] text-navy-400 py-6 text-center">
-              No harvest attributed to a field yet.
-            </p>
+            <EmptyState
+              icon={Sprout}
+              title="No harvest attributed to a field yet"
+              detail="A cut is attributed through the bed it came from."
+            />
           ) : (
             <RankedBars rows={m.byField} />
           )}
@@ -429,9 +437,11 @@ export default function DashboardPage() {
             </div>
             <div className="space-y-2">
               {activeShipments.length === 0 ? (
-                <p className="text-[12px] text-navy-400 py-4 text-center">
-                  Nothing in transit. Shipments appear here once one is created under Sales.
-                </p>
+                <EmptyState
+                  icon={Plane}
+                  title="Nothing in transit"
+                  hint="Shipments appear here once one is created under Sales."
+                />
               ) : activeShipments.map((s) => (
                 <div key={s.id} className="flex items-center gap-3 p-2.5 rounded-lg bg-sand-50/80 hover:bg-sand-100 transition-colors">
                   <div className="shipment-icon flex items-center justify-center w-8 h-8 rounded-lg bg-navy-50">
@@ -494,7 +504,7 @@ export default function DashboardPage() {
           <div className="space-y-2.5">
             {m.byWorker.map((w, i) => (
               <div key={w.name} className="flex items-center gap-3">
-                <span className="text-[11px] text-navy-400 w-4 text-center font-mono">{i + 1}</span>
+                <span className="text-[11px] text-navy-400 w-4 text-center tabular-nums">{i + 1}</span>
                 <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-green-50 text-[11px] font-bold text-green-700">
                   {w.name.split(" ").map((n) => n[0]).join("")}
                 </div>

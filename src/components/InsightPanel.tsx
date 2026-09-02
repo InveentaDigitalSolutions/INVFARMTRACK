@@ -106,7 +106,7 @@ export default function InsightPanel({
       <p className="text-[12px] text-white/60 mt-1.5">{insight.standfirst}</p>
 
       <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-        <span className="font-display text-[44px] leading-none font-semibold text-lime-300 tracking-tight">
+        <span className="text-[42px] leading-none font-bold text-lime-300 tracking-[-0.025em] tabular-nums">
           {insight.figure}
         </span>
         <span className="text-[11px] text-white/50 uppercase tracking-[0.12em]">

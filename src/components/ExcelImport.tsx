@@ -326,7 +326,7 @@ export default function ExcelImport({ onImport, onClose, customer, year = new Da
                           </Badge>
                         </td>
                         {result.weekNumbers.map((wk) => (
-                          <td key={wk} className={`px-2 py-1.5 text-center font-mono ${
+                          <td key={wk} className={`px-2 py-1.5 text-center tabular-nums ${
                             row.weeks[wk] ? "text-navy-800 font-medium" : "text-navy-200"
                           }`}>
                             {row.weeks[wk] ? row.weeks[wk].toLocaleString() : "—"}

@@ -703,7 +703,7 @@ export default function ProductionPage() {
                   </span>
                 ) },
                 { key: "growthWeeksMin", label: "Weeks", render: (r) => (
-                  <span className="font-mono tabular-nums text-navy-700">
+                  <span className="tabular-nums text-navy-700">
                     {r.growthWeeksMin && r.growthWeeksMax
                       ? `${r.growthWeeksMin}–${r.growthWeeksMax}`
                       : String(r.growthWeeksMin ?? r.growthWeeksMax ?? "—")}
@@ -880,7 +880,7 @@ export default function ProductionPage() {
                     const els = elementsFor(String(r.input ?? ""), Number(r.qtyKg ?? 0));
                     const v = els?.[el];
                     return (
-                      <span className="font-mono tabular-nums text-navy-600">
+                      <span className="tabular-nums text-navy-600">
                         {v === undefined ? <span className="text-navy-300">—</span> : v.toFixed(2)}
                       </span>
                     );
@@ -941,7 +941,7 @@ export default function ProductionPage() {
                 { key: "plant", label: "Plant" },
                 { key: "size", label: "Size", render: (r) => <Badge variant="blue">{r.size as string}</Badge> },
                 { key: "cuttingsPerBox", label: "Per Box", render: (r) => (
-                  <span className="font-mono tabular-nums text-navy-700">
+                  <span className="tabular-nums text-navy-700">
                     {Number(r.cuttingsPerBox ?? 0).toLocaleString()}
                   </span>
                 ) },
@@ -952,7 +952,7 @@ export default function ProductionPage() {
                   const heading = tariffFor(r as Record<string, unknown>);
                   return heading ? (
                     <span
-                      className="font-mono tabular-nums text-navy-600"
+                      className="tabular-nums text-navy-600"
                       title={heading.description}
                     >
                       {heading.code}
@@ -970,7 +970,7 @@ export default function ProductionPage() {
                   <Badge variant={r.freightMode ? "blue" : "gray"}>{(r.freightMode as string) || "Any"}</Badge>
                 ) },
                 { key: "priceExt", label: "Price (USD)", render: (r) => (
-                  <span className="font-mono tabular-nums text-navy-700">
+                  <span className="tabular-nums text-navy-700">
                     {r.priceExt ? String(r.priceExt) : "—"}
                   </span>
                 ) },

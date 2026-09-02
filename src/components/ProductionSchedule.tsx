@@ -1,3 +1,4 @@
+import { Sprout } from "lucide-react";
 /**
  * When each wave of planting was made and when it should be ready.
  *
@@ -13,6 +14,7 @@ import { useRecords } from "../hooks/useRecords";
 import { cohorts, missingCycles } from "../services/productionSchedule";
 import type { PhenologyRow } from "../services/phenology";
 import Badge from "./Badge";
+import EmptyState from "./EmptyState";
 
 interface PlantingRow {
   id: string;
@@ -51,9 +53,11 @@ export default function ProductionSchedule() {
 
   if (waves.length === 0) {
     return (
-      <div className="text-[13px] text-navy-400 py-8 text-center">
-        Nothing planted yet. Record a planting and its wave will appear here.
-      </div>
+      <EmptyState
+        icon={Sprout}
+        title="Nothing planted yet"
+        hint="Record a planting and its wave appears here."
+      />
     );
   }
 

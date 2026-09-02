@@ -151,7 +151,7 @@ export default function LaborPage() {
               <div className="divide-y divide-sand-100/80">
                 {performance.map((p, i) => (
                   <div key={p.name} className="flex items-center gap-4 px-4 py-3 hover:bg-sand-50/50 transition-colors">
-                    <span className="text-[13px] font-mono text-navy-400 w-5 text-center">{i + 1}</span>
+                    <span className="text-[13px] tabular-nums text-navy-400 w-5 text-center">{i + 1}</span>
                     <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-green-50 text-[11px] font-bold text-green-700 shrink-0">
                       {p.name.split(" ").map((n) => n[0]).join("")}
                     </div>
