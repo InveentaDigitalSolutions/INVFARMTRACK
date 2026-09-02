@@ -142,7 +142,7 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-4 flex flex-col justify-between min-h-[128px] ${className}`}>
+      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-[10px] text-white/55 font-semibold uppercase tracking-[0.14em]">
             {label}
@@ -174,7 +174,7 @@ export default function StatCard({
   const t = toneStyles[tone];
 
   return (
-    <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-4 flex flex-col justify-between min-h-[128px] hover:shadow-sm transition-shadow ${className}`}>
+    <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] hover:shadow-sm transition-shadow ${className}`}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[10px] text-navy-400 font-semibold uppercase tracking-[0.14em] leading-tight">
           {label}

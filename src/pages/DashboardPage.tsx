@@ -165,7 +165,10 @@ export default function DashboardPage() {
       className="min-h-screen p-5 lg:p-7"
     >
       {/* Header */}
-      <motion.div variants={item} className="flex items-center justify-between mb-6">
+      <motion.div
+        variants={item}
+        className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-6 pl-12 md:pl-0"
+      >
         <div>
           <h1 className="font-display text-[32px] leading-tight font-semibold text-navy-900 tracking-tight">
             Dashboard
@@ -211,7 +214,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               {exchangeRate && (
-                <span className="flex items-center gap-1.5 pl-2.5 border-l border-white/10">
+                <span className="flex items-center gap-1.5 sm:pl-2.5 sm:border-l border-white/10">
                   {/* The same ladder every other feed uses: live, stale,
                       retrying, down — not a threshold invented here. */}
                   <span
@@ -221,7 +224,7 @@ export default function DashboardPage() {
                   {/* The rate's own publication date, not when the app read it.
                       A figure fetched a minute ago can still be a week old, and
                       that is what would put the wrong number on an invoice. */}
-                  <span className="text-[10px] text-white/50 whitespace-nowrap">
+                  <span className="hidden sm:inline text-[10px] text-white/50 whitespace-nowrap">
                     {fxLive ? "BCH" : "No rate stored"} ·{" "}
                     {new Date(exchangeRate.dateISO).toLocaleDateString("en-GB", {
                       day: "2-digit",

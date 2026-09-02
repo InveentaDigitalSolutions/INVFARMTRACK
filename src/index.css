@@ -98,6 +98,14 @@
   --font-display: "Playfair Display Variable", "Playfair Display", ui-serif, Georgia, serif;
 }
 
+/* A horizontal tab row scrolls on a phone; its scrollbar is noise on top of
+   the rule it sits above. The fade at the end is what says "there is more". */
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* The fade has to match whatever the tab row is sitting on. */
+.dark .tabbar-fade { --tw-gradient-from: #151f2d; }
+
 @layer base {
   body {
     @apply bg-surface text-text-primary font-sans antialiased;

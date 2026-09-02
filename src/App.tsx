@@ -31,10 +31,18 @@ export type PageId =
   | "labor"
   | "settings";
 
+/**
+ * Below Tailwind's `md`. Read synchronously on the first render: starting at
+ * `false` and correcting in an effect meant a phone briefly laid itself out as
+ * a desktop, and — worse — the sidebar's `useState(true)` default was read
+ * during that frame, so the drawer opened over the content on every launch.
+ */
+const narrow = () => typeof window !== "undefined" && window.innerWidth < 768;
+
 function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(narrow);
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
+    const check = () => setIsMobile(narrow());
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
@@ -45,7 +53,9 @@ function useIsMobile() {
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState<PageId>("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // On a phone this is a drawer over the content, so it starts closed. On a
+  // desktop it is furniture and starts open.
+  const [sidebarOpen, setSidebarOpen] = useState(() => !narrow());
   // Three states, not two. With no stored preference the app follows the
   // operating system; once someone uses the toggle, that choice is theirs and
   // sticks — previously it was forgotten on reload and overwritten the next
@@ -180,12 +190,16 @@ export default function App() {
 
           <main className="flex-1 overflow-hidden bg-navy-900 p-2 pl-0 relative">
             {isMobile && (
-              <div className="absolute top-4 left-4 z-30">
+              // Pages reserve this corner with `pl-12 md:pl-0` on their header
+              // rule; without that the button landed on top of the page icon.
+              <div className="absolute top-5 left-5 z-30">
                 <button
                   onClick={() => setSidebarOpen(true)}
-                  className="p-2.5 rounded-xl bg-navy-800 text-lime-400 shadow-lg cursor-pointer"
+                  aria-label="Open menu"
+                  className="p-2 rounded-lg bg-navy-800 text-lime-400 shadow-lg cursor-pointer
+                             focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40"
                 >
-                  <Menu className="w-5 h-5" />
+                  <Menu className="w-[18px] h-[18px]" />
                 </button>
               </div>
             )}

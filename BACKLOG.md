@@ -7,7 +7,7 @@ is parked for want of analysis.
 A shareable version of this document lives at
 <https://claude.ai/code/artifact/7e8688fe-22df-41e0-9658-f3838177f593>.
 
-**Counts:** 6 blocked on Santiago · 1 decision · 13 builds · 3 watching.
+**Counts:** 6 blocked on Santiago · 1 decision · 8 builds · 3 watching.
 
 ---
 
@@ -153,48 +153,6 @@ screens read the earlier ones, so entering out of order leaves dropdowns empty.
 
 8. **Air beds** — levels 1–3 above a named ground row, e.g. `E3-01-1`. None exist.
 9. **Bed compositions** — substrate materials first, then the percentage mix per bed.
-
----
-
-## Mobile — **build**
-
-Santiago's standing ask: the app works on a phone and looks decent, and it is
-not finished. Reviewed at 390 px (iPhone 13) with
-`node scripts/test/shotmobile.mjs <dir>`, which also reports which elements
-run past the viewport.
-
-The good news first: the page body does **not** scroll sideways, cards stack
-two-up sensibly, and no module throws. What is wrong is specific.
-
-### MOB-1 · The menu button sits on top of the page icon
-
-At phone width `PageShell`'s icon tile and the drawer's hamburger occupy the
-same corner and overlap. It is the first thing on every screen.
-
-### MOB-2 · Two overlays at once on launch
-
-The sidebar drawer opens over the content *and* the loading splash draws on top
-of it, so the first frame on a phone is the nursery's own screen behind two
-layers of chrome. The drawer should start closed on a small viewport.
-
-### MOB-3 · KPI tiles leave a hole
-
-`min-h-[128px]` with `justify-between` was sized for a wide tile. Narrow, the
-label wraps to two lines ("TREATMENTS (MONTH)"), the value sits at the top and
-the rest of the card is empty. The tiles need a phone-width layout, not a
-squeezed desktop one.
-
-### MOB-4 · The tab bar clips with no affordance
-
-Production's seven tabs and Accounting's nine scroll horizontally, but nothing
-says so — "Task…" is simply cut at the edge. Needs a fade or a scroll cue, and
-the active tab should be scrolled into view when the page opens.
-
-### MOB-5 · Twelve elements run past the viewport
-
-Up to 143 px past it — the dashboard's header row, and SVG content inside the
-charts. They are clipped rather than scrollable, so the right-hand end of a
-chart is unreachable on a phone. `shotmobile.mjs` lists the offenders.
 
 ---
 
@@ -351,6 +309,64 @@ rather than reports. Worth saying so on the screen, or replacing once the
 irrigation layout is recorded.
 
 ---
+
+## Closed 2026-09-03 — mobile, and a theme that followed the laptop
+
+### The light-mode colours
+
+Not a design problem. Tailwind v4's stock `dark:` variant compiles to
+`@media (prefers-color-scheme: dark)`, and no `@custom-variant` was registered,
+so sixteen `dark:` utilities across five files followed the **operating system**
+while `App.tsx` painted `.dark` on `<html>`. On a Mac set to dark appearance the
+app in light mode drew the 3D view's weather chip, compass and layer chips in
+night colours over a daylight scene. One `@custom-variant dark` line in
+`index.css` settles it; `npm run check-theme` reads the built CSS and fails on
+any `prefers-color-scheme` rule, and runs in the deploy chain.
+
+Found alongside: `SkyDome` memoised its material on `[sunUp]` while reading
+`dark`, so the dome kept whichever palette it was built with. Fixed, though it
+is not what was visible — the sky sits behind the valley at this camera.
+`npm run test:theme` toggles dark and back and requires the two light frames to
+match.
+
+### MOB-1 · The menu button sat on the page icon — **done**
+
+`PageShell` and the Dashboard header now reserve that corner (`pl-12 md:pl-0`).
+
+### MOB-2 · Two overlays on launch — **done**
+
+`useIsMobile` read `false` on the first render and corrected in an effect, and
+the sidebar's `useState(true)` default was read during that frame — so the
+drawer opened over the content every time. Both now read the viewport
+synchronously: a drawer starts closed, a docked sidebar starts open.
+
+### MOB-3 · KPI tiles left a hole — **done**
+
+`min-h-[128px]` was sized for a wide tile and only added slack on a phone; it
+now applies from `sm` up. The grid still equalises a row to its tallest tile,
+so a phone tile is 129 px whatever the card says — `justify-between` spends
+that height deliberately rather than stacking everything at the top.
+
+### MOB-4 · The tab bar clipped with no affordance — **done**
+
+A fade over the overflowing edge, and the active tab scrolls itself into view
+when the page opens — only when it is actually out of view, or a desktop gets
+its page yanked for nothing.
+
+### MOB-5 · Elements past the viewport — **done, and partly my error**
+
+The original count of twelve was wrong. Every `<svg>` carries
+`overflow: hidden` by default, so the detector walked up from a `<rect>`, hit
+the svg, and called the whole shadehouse plan stranded — when its container
+scrolls perfectly well. `shotmobile.mjs` now judges the `<svg>`, not its
+contents.
+
+Two real ones remained and are fixed: the Dashboard's rate chip carried a
+~40-character no-wrap provenance line that pushed the header 136 px past the
+edge (the words return at `sm`; the health dot stays at every width), and the
+shadehouse legend was a single non-wrapping row, so half the state filters
+could not be pressed. Dashboard, Production, Accounting, Sales and
+Infrastructure now report **zero** stranded elements at 390 px.
 
 ## Closed 2026-09-03 — a design pass
 

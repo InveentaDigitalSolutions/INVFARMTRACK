@@ -118,6 +118,29 @@ Empty panels use `EmptyState`: a mark, what is missing, why, and the screen
 that ends it. They used to be a grey sentence centred in a 180px box, and five
 of them stacked made an un-entered nursery look broken rather than new.
 
+## Themes and phones
+
+- **The theme is the app's, not the machine's.** `src/index.css` registers
+  `@custom-variant dark (&:where(.dark, .dark *))`. Without it Tailwind v4's
+  stock `dark:` compiles to `@media (prefers-color-scheme: dark)` and every
+  `dark:` utility silently follows the OS while `App.tsx` paints `.dark` on
+  `<html>` — which is how the 3D view came to wear night colours in light mode.
+  `npm run check-theme` reads the built CSS and fails on any
+  `prefers-color-scheme` rule; it runs inside `npm run deploy`.
+- **A material that reads `dark` needs `dark` in its deps.** `npm run test:theme`
+  toggles dark and back and requires the two light frames to match. Nothing else
+  catches this: the first frame of either theme is correct, and it is the
+  *transition* that is wrong.
+- **Look at it on a phone.** `node scripts/test/shotmobile.mjs <dir>` renders at
+  390 px, screenshots, and lists every element running past the viewport. It
+  ignores anything inside an `<svg>` — every svg has `overflow: hidden`, so
+  walking up from a `<rect>` reports a scrollable diagram as stranded.
+- **`useIsMobile` reads the viewport synchronously.** Starting at `false` and
+  correcting in an effect gave a phone one desktop frame, and the sidebar's
+  default was read during it — so the drawer opened over the content on launch.
+- A page header reserves the drawer button's corner with `pl-12 md:pl-0`.
+  `App.tsx` floats that button at top-left over whatever the page puts there.
+
 ## Rules learned the hard way
 
 - **Act on rows by id, never by position.** A list can reload between the click

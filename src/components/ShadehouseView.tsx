@@ -365,8 +365,8 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
       </div>
 
       {/* Legend + Stats */}
-      <div className="px-4 py-3 border-t border-sand-100 flex items-center justify-between">
-        <div className="flex gap-3">
+      <div className="px-4 py-3 border-t border-sand-100 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-1.5">
           {Object.entries(stateColors).map(([key, val]) => (
             <button
               key={key}
