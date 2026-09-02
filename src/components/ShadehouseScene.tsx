@@ -1123,7 +1123,10 @@ function SkyDome({ sunUp, dark }: { sunUp: number; dark: boolean }) {
         }
       `,
     });
-  }, [sunUp]);
+    // `dark` belongs here: without it the dome keeps whichever palette it was
+    // first built with, so toggling the theme left a night sky over a day
+    // scene (or the reverse) until something else forced a rebuild.
+  }, [sunUp, dark]);
 
   return <mesh geometry={geometry} material={material} frustumCulled={false} renderOrder={-100} />;
 }

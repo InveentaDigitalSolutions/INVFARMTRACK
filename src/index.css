@@ -9,6 +9,22 @@
 
 @import "tailwindcss";
 
+/*
+ * Dark mode is a choice the user makes in the app, not their laptop's.
+ *
+ * Tailwind v4's stock `dark:` variant compiles to
+ * `@media (prefers-color-scheme: dark)`, so every `dark:` utility was
+ * following the OS while App.tsx was painting `.dark` on <html>. On a Mac set
+ * to dark appearance the app in LIGHT mode still drew the 3D view's weather
+ * chip, compass and layer chips in night colours over a daylight scene —
+ * which is what "the colours don't work in light mode" turned out to be.
+ *
+ * The eight `dark:*-d-*` rules below predate this and hand-rolled the same
+ * thing for a handful of utilities; they stay because `d-card`, `d-primary`
+ * and friends are not theme tokens, so Tailwind cannot generate them.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Broton Verde — Brand Palette */
   --color-navy-50: #f0f3f7;
