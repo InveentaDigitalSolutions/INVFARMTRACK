@@ -138,16 +138,16 @@ export default function Sidebar({
                     key={item.id}
                     onClick={() => onNavigate(item.id)}
                     className={`
-                      relative flex items-center gap-3 w-full px-3 py-2.5 rounded-xl
-                      transition-all duration-200 cursor-pointer group
+                      relative flex items-center transition-all duration-200 cursor-pointer group
+                      ${open ? "gap-3 w-full px-3 py-2.5 rounded-xl" : "justify-center w-10 h-10 mx-auto rounded-[12px]"}
                       ${
                         isActive
-                          ? "bg-lime-100/70 dark:bg-lime-400/10 text-navy-900 dark:text-lime-400"
+                          ? "bg-lime-100 dark:bg-lime-400/10 text-navy-900 dark:text-lime-400"
                           : "text-navy-500 dark:text-navy-100 hover:text-navy-900 dark:hover:text-white hover:bg-sand-100 dark:hover:bg-navy-800/50"
                       }
                     `}
                   >
-                    {isActive && (
+                    {isActive && open && (
                       <motion.div
                         layoutId="nav-active"
                         className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-lime-400"
@@ -176,7 +176,7 @@ export default function Sidebar({
       <div className="px-3 pb-3 space-y-2">
         {open && <WeatherWidget compact className="w-full" />}
 
-        <div className={`flex items-center gap-3 rounded-xl bg-sand-100 dark:bg-navy-800/50 ${open ? "px-3 py-2.5" : "p-1.5 justify-center"}`}>
+        <div className={`flex items-center gap-3 ${open ? "rounded-xl bg-sand-100 dark:bg-navy-800/50 px-3 py-2.5" : "justify-center py-1"}`}>
           {/* The photo when the user has one on their Dataverse record;
               their initials when they do not, which is the usual case since
               the photo most people know lives in Entra; and the generic icon
@@ -185,10 +185,10 @@ export default function Sidebar({
             <img
               src={currentUser.photo}
               alt=""
-              className="w-8 h-8 rounded-lg object-cover shrink-0"
+              className={`object-cover shrink-0 ${open ? "w-8 h-8 rounded-lg" : "w-9 h-9 rounded-full"}`}
             />
           ) : (
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-lime-100 dark:bg-lime-400/20 shrink-0">
+            <div className={`flex items-center justify-center bg-lime-100 dark:bg-lime-400/20 shrink-0 ${open ? "w-8 h-8 rounded-lg" : "w-9 h-9 rounded-full"}`}>
               {currentUser?.name ? (
                 <span className="text-[11px] font-bold text-green-700 dark:text-lime-400 tracking-wide">
                   {initialsOf(currentUser.name)}
