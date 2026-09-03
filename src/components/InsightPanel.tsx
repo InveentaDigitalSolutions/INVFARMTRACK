@@ -91,36 +91,38 @@ export default function InsightPanel({
 
   return (
     <div
-      className={`card-surface insight-panel relative overflow-hidden rounded-xl bg-navy-800 p-6 flex flex-col ${className}`}
+      className={`card-surface insight-panel relative overflow-hidden rounded-xl bg-white border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] p-6 flex flex-col ${className}`}
     >
-      <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-lime-400/15 ring-1 ring-lime-400/25">
-        <Lightbulb className="w-3 h-3 text-lime-300" />
-        <span className="text-[10px] font-semibold text-lime-300 uppercase font-mono tracking-[0.14em]">
+      <span className="inline-flex items-center gap-1.5 self-start">
+        <Lightbulb className="w-3 h-3 text-green-600" />
+        <span className="text-[10px] font-medium text-navy-400 uppercase font-mono tracking-[0.14em]">
           {insight.eyebrow}
         </span>
       </span>
 
-      <h3 className="font-display text-[30px] text-white mt-4">
-        {insight.headline}
+      {/* The one italic phrase a heading is allowed: the verdict, in moss. */}
+      <h3 className="font-display text-[30px] text-navy-900 mt-3">
+        {insight.headline.split(" ").slice(0, -1).join(" ")}{" "}
+        <em>{insight.headline.split(" ").slice(-1)}</em>
       </h3>
-      <p className="text-[12px] text-white/60 mt-1.5">{insight.standfirst}</p>
+      <p className="text-[13px] text-navy-500 mt-1.5">{insight.standfirst}</p>
 
       <div className="flex items-baseline gap-3 mt-4 flex-wrap">
-        <span className="text-[42px] leading-none font-bold text-lime-300 tracking-[-0.025em] tabular-nums">
+        <span className="font-display text-[44px] leading-none text-navy-900 tabular-nums">
           {insight.figure}
         </span>
-        <span className="text-[11px] text-white/50 uppercase font-mono tracking-[0.12em]">
+        <span className="text-[11px] text-navy-400 uppercase font-mono tracking-[0.14em]">
           {insight.figureNote}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 mt-5 pt-5 border-t border-white/10">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 mt-5 pt-5 border-t border-sand-200">
         {insight.stats.map((s) => (
           <div key={s.label}>
-            <p className="text-[10px] uppercase font-mono tracking-[0.1em] text-white/45">{s.label}</p>
+            <p className="text-[10px] uppercase font-mono tracking-[0.14em] text-navy-400">{s.label}</p>
             <p
               className={`text-[17px] font-semibold tabular-nums leading-tight truncate ${
-                s.tone === "bad" ? "text-red-300" : s.tone === "good" ? "text-lime-300" : "text-white"
+                s.tone === "bad" ? "text-red-600" : s.tone === "good" ? "text-green-600" : "text-navy-900"
               }`}
               title={s.value}
             >
@@ -131,17 +133,17 @@ export default function InsightPanel({
       </div>
 
       {insight.delta && (
-        <span className="inline-flex items-center gap-1.5 self-start mt-5 px-3 py-1.5 rounded-full bg-white/6 ring-1 ring-white/10">
+        <span className="inline-flex items-center gap-1.5 self-start mt-5 px-3 py-1.5 rounded-full bg-sand-100 border border-sand-200">
           <Arrow
-            className={`w-3.5 h-3.5 ${insight.delta.good ? "text-green-300" : "text-red-300"}`}
+            className={`w-3.5 h-3.5 ${insight.delta.good ? "text-green-600" : "text-red-600"}`}
             strokeWidth={2.5}
           />
           <span
-            className={`text-[12px] font-semibold ${insight.delta.good ? "text-green-300" : "text-red-300"}`}
+            className={`text-[12px] font-semibold ${insight.delta.good ? "text-green-600" : "text-red-600"}`}
           >
             {insight.delta.value}
           </span>
-          <span className="text-[11px] text-white/45">{insight.delta.label}</span>
+          <span className="text-[11px] text-navy-400">{insight.delta.label}</span>
         </span>
       )}
     </div>

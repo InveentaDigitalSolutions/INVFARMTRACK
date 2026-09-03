@@ -451,9 +451,9 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
           Where the shade falls at any hour is the whole question, and it is
           not a thing to be read off a table. Drag it and watch. */}
       {showSun && sunNow && arc && (
-        <div className="mx-5 mb-3 p-3 rounded-lg bg-navy-900 ring-1 ring-navy-700/50">
+        <div className="mx-5 mb-3 p-3 rounded-[16px] bg-sand-100 border border-sand-200">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <label className="flex items-center gap-2 text-[11px] text-white/55">
+            <label className="flex items-center gap-2 text-[11px] text-navy-500">
               Date
               <input
                 type="date"
@@ -463,20 +463,20 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
                   setSunDate(e.target.value);
                   setFollowNow(false);
                 }}
-                className="bg-white/10 text-white rounded px-2 py-1 text-[11px]
+                className="bg-white text-navy-900 rounded px-2 py-1 text-[11px]
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
               />
             </label>
 
             <div className="flex items-baseline gap-2 tabular-nums">
-              <span className="text-[17px] font-bold text-white">{fmtHour(sunHour)}</span>
+              <span className="text-[17px] font-bold text-navy-900">{fmtHour(sunHour)}</span>
               {followNow && (
                 <span className="px-1.5 py-0.5 rounded bg-lime-400/15 text-[9px] font-semibold
-                                 uppercase font-mono tracking-[0.1em] text-lime-300">
+                                 uppercase font-mono tracking-[0.1em] text-green-700">
                   Now
                 </span>
               )}
-              <span className="text-[11px] text-white/50">
+              <span className="text-[11px] text-navy-900/50">
                 {sunNow.altitude > 0
                   ? `sun ${sunNow.altitude.toFixed(0)}° up, bearing ${sunNow.azimuth.toFixed(0)}°`
                   : "below the horizon"}
@@ -493,7 +493,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
               }}
               disabled={followNow}
               className="ml-auto px-2 py-1 rounded text-[10px] font-semibold cursor-pointer
-                bg-white/10 text-white/70 hover:text-white disabled:opacity-30
+                bg-white text-navy-700 hover:text-navy-900 disabled:opacity-30
                 disabled:cursor-not-allowed transition-colors
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
             >
@@ -506,7 +506,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
               aria-pressed={showSunPath}
               className={`px-2 py-1 rounded text-[10px] font-semibold cursor-pointer transition-colors
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50 ${
-                showSunPath ? "bg-lime-400 text-navy-900" : "bg-white/10 text-white/55 hover:text-white/85"
+                showSunPath ? "bg-lime-400 text-navy-900" : "bg-white text-navy-500 hover:text-navy-900/85"
               }`}
             >
               Sun path
@@ -524,10 +524,10 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
               setFollowNow(false);
             }}
             aria-label="Time of day"
-            className="w-full mt-2.5 accent-lime-400 cursor-pointer"
+            className="w-full mt-2.5 accent-green-600 cursor-pointer"
           />
 
-          <div className="flex justify-between mt-1 text-[10px] text-white/35 tabular-nums">
+          <div className="flex justify-between mt-1 text-[10px] text-navy-900/35 tabular-nums">
             {[0, 6, 12, 18, 24].map((h) => <span key={h}>{fmtHour(h)}</span>)}
           </div>
         </div>

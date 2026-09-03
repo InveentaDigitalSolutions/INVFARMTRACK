@@ -142,27 +142,27 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
+      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-white border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] text-white/55 font-semibold uppercase font-mono tracking-[0.14em]">
+          <p className="text-[10px] text-navy-400 font-medium uppercase font-mono tracking-[0.14em]">
             {label}
           </p>
-          <Icon className="w-4 h-4 text-lime-300/70 shrink-0" />
+          <Icon className="w-4 h-4 text-green-600 shrink-0" strokeWidth={1.75} />
         </div>
 
         <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1 mt-2">
-          <p className="text-[32px] leading-none font-bold text-white tracking-[-0.025em] tabular-nums shrink-0">
+          <p className="font-display text-[40px] leading-none text-navy-900 tabular-nums shrink-0">
             {value}
           </p>
-          {resolved && <DeltaPill delta={resolved} onDark />}
+          {resolved && <DeltaPill delta={resolved} />}
         </div>
 
-        {spark && <Spark values={spark} stroke="#c4d93e" fill="#c4d93e" />}
+        {spark && <Spark values={spark} stroke="#3d8b40" fill="#3d8b40" />}
 
         <div className="flex items-center gap-2 mt-2 min-w-0">
-          {context && <p className="text-[11px] text-white/55 truncate">{context}</p>}
+          {context && <p className="text-[11px] text-navy-500 truncate">{context}</p>}
           {chip && (
-            <span className="ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-lime-300">
+            <span className="ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-lime-100 text-green-700">
               {chip}
             </span>
           )}

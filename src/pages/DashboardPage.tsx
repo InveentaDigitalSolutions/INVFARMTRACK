@@ -202,19 +202,18 @@ export default function DashboardPage() {
               }}
               aria-expanded={fxOpen}
               aria-label="Exchange rate history"
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-navy-800 ring-1 ring-navy-700/50
-                cursor-pointer transition-colors hover:ring-lime-400/40
-                focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
+              className="btn-ghost flex items-center gap-2.5 px-3.5 py-2 bg-white/60
+                cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
             >
-              <DollarSign className="w-4 h-4 text-lime-400 shrink-0" />
+              <DollarSign className="w-4 h-4 text-green-600 shrink-0" />
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[10px] text-white/45 uppercase font-mono tracking-[0.1em]">USD/HNL</span>
-                <span className="text-[15px] font-bold text-white tabular-nums">
+                <span className="text-[10px] text-navy-400 uppercase font-mono tracking-[0.14em]">USD/HNL</span>
+                <span className="text-[15px] font-semibold text-navy-900 tabular-nums">
                   {fxLoading ? "…" : exchangeRate ? `L ${exchangeRate.value.toFixed(4)}` : "—"}
                 </span>
               </div>
               {exchangeRate && (
-                <span className="flex items-center gap-1.5 sm:pl-2.5 sm:border-l border-white/10">
+                <span className="flex items-center gap-1.5 sm:pl-2.5 sm:border-l border-sand-300">
                   {/* The same ladder every other feed uses: live, stale,
                       retrying, down — not a threshold invented here. */}
                   <span
@@ -224,7 +223,7 @@ export default function DashboardPage() {
                   {/* The rate's own publication date, not when the app read it.
                       A figure fetched a minute ago can still be a week old, and
                       that is what would put the wrong number on an invoice. */}
-                  <span className="hidden sm:inline text-[10px] text-white/50 whitespace-nowrap">
+                  <span className="hidden sm:inline text-[10px] text-navy-400 whitespace-nowrap">
                     {fxLive ? "BCH" : "No rate stored"} ·{" "}
                     {new Date(exchangeRate.dateISO).toLocaleDateString("en-GB", {
                       day: "2-digit",
@@ -239,8 +238,8 @@ export default function DashboardPage() {
 
             {fxOpen && (
               <div
-                className="absolute right-0 top-full mt-2 z-30 rounded-xl bg-navy-900
-                  ring-1 ring-navy-700/60 shadow-xl shadow-navy-950/30"
+                className="glass-card absolute right-0 top-full mt-2 z-30 rounded-[22px]
+                  shadow-[0_50px_90px_-40px_rgba(21,31,45,0.45)]"
               >
                 <RateHistoryChart rows={fxRows} onClose={closeFx} />
               </div>

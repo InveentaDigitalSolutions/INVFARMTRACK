@@ -188,7 +188,7 @@ export default function App() {
             />
           )}
 
-          <main className="flex-1 overflow-hidden bg-navy-900 p-2 pl-0 relative">
+          <main className={`flex-1 overflow-hidden p-2 pl-0 relative ${darkMode ? "bg-navy-950" : "bg-sand-100"}`}>
             {isMobile && (
               // Pages reserve this corner with `pl-12 md:pl-0` on their header
               // rule; without that the button landed on top of the page icon.
