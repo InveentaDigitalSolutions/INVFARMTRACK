@@ -65,7 +65,7 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
   // news depends on which side of the invoice you are on, so this is coloured
   // by direction only, and never green-for-good.
   const Trend = rising ? TrendingUp : falling ? TrendingDown : Minus;
-  const trendColor = rising ? "text-amber-300" : falling ? "text-sky-300" : "text-white/50";
+  const trendColor = rising ? "text-amber-600" : falling ? "text-blue-600" : "text-navy-400";
 
   const nearest = (event: React.PointerEvent<SVGSVGElement>) => {
     if (!plotted.length) return;
@@ -82,23 +82,23 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
     <div className="w-[344px] p-3.5">
       <div className="flex items-start justify-between gap-3 mb-2.5">
         <div>
-          <p className="text-[10px] uppercase font-mono tracking-[0.1em] text-white/45">
+          <p className="text-[10px] uppercase font-mono tracking-[0.1em] text-navy-400">
             Lempira per US dollar
           </p>
           {shown ? (
-            <p className="text-[19px] font-bold text-white tabular-nums leading-tight">
+            <p className="text-[19px] font-bold text-navy-900 tabular-nums leading-tight">
               L {shown.value.toFixed(4)}
-              <span className="ml-2 text-[11px] font-normal text-white/45 tabular-nums">
+              <span className="ml-2 text-[11px] font-normal text-navy-400 tabular-nums">
                 {day(shown.date)}
               </span>
             </p>
           ) : (
-            <p className="text-[13px] text-white/50">No rates stored yet</p>
+            <p className="text-[13px] text-navy-400">No rates stored yet</p>
           )}
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
-        <div className="flex bg-white/5 rounded-md p-0.5" role="group" aria-label="Range">
+        <div className="flex segmented bg-sand-100 p-0.5" role="group" aria-label="Range">
           {RANGES.map((r) => (
             <button
               key={r.key}
@@ -111,7 +111,7 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
               title={r.label}
               className={`px-2 py-1 text-[10px] font-semibold rounded transition-colors cursor-pointer
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50 ${
-                range === r.key ? "bg-lime-400 text-navy-900" : "text-white/55 hover:text-white/85"
+                range === r.key ? "segment-active" : "text-navy-500 hover:text-navy-900"
               }`}
             >
               {r.key}
@@ -123,7 +123,7 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1 rounded text-white/40 hover:text-white/80 cursor-pointer
+            className="p-1 rounded text-navy-400 hover:text-navy-900 cursor-pointer
               focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
           >
             <X className="w-3.5 h-3.5" />
@@ -145,24 +145,24 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
           >
             <defs>
               <linearGradient id="rate-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#c4d93e" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#c4d93e" stopOpacity="0" />
+                <stop offset="0%" stopColor="#3d8b40" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#3d8b40" stopOpacity="0" />
               </linearGradient>
             </defs>
 
             {/* The high and low of the window, so the line has a scale. */}
-            <line x1="0" y1={PAD} x2={W} y2={PAD} stroke="#ffffff" strokeOpacity="0.08" />
-            <line x1="0" y1={H - PAD} x2={W} y2={H - PAD} stroke="#ffffff" strokeOpacity="0.08" />
+            <line x1="0" y1={PAD} x2={W} y2={PAD} stroke="#151f2d" strokeOpacity="0.08" />
+            <line x1="0" y1={H - PAD} x2={W} y2={H - PAD} stroke="#151f2d" strokeOpacity="0.08" />
 
             <path d={area} fill="url(#rate-fill)" />
-            <path d={path} fill="none" stroke="#c4d93e" strokeWidth="1.6"
+            <path d={path} fill="none" stroke="#3d8b40" strokeWidth="1.6"
               strokeLinejoin="round" strokeLinecap="round" />
 
             {hover !== null && plotted[hover] && (
               <g>
                 <line
                   x1={plotted[hover].x} y1="0" x2={plotted[hover].x} y2={H}
-                  stroke="#ffffff" strokeOpacity="0.22" strokeDasharray="2 3"
+                  stroke="#151f2d" strokeOpacity="0.25" strokeDasharray="2 3"
                 />
                 <circle cx={plotted[hover].x} cy={plotted[hover].y} r="3.5"
                   fill="#c4d93e" stroke="#151f2d" strokeWidth="1.5" />
@@ -170,21 +170,21 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
             )}
           </svg>
 
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10">
-            <span className="text-[10px] text-white/40 tabular-nums">
+          <div className="flex items-center justify-between mt-2 pt-2 border-t border-sand-200">
+            <span className="text-[10px] text-navy-400 tabular-nums">
               L {stats.low.toFixed(4)} – {stats.high.toFixed(4)}
             </span>
             <span className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${trendColor}`}>
               <Trend className="w-3 h-3" />
               {stats.change >= 0 ? "+" : ""}{stats.change.toFixed(4)}
-              <span className="font-normal text-white/40">
+              <span className="font-normal text-navy-400">
                 ({stats.changePct >= 0 ? "+" : ""}{stats.changePct.toFixed(2)}%)
               </span>
             </span>
           </div>
         </>
       ) : (
-        <p className="py-6 text-center text-[11px] text-white/40">
+        <p className="py-6 text-center text-[11px] text-navy-400">
           {series.length
             ? "Only one rate in this window — try a longer range."
             : "The daily rate flow has not filled any history yet."}

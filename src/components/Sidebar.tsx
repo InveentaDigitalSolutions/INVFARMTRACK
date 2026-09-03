@@ -243,7 +243,7 @@ export default function Sidebar({
           )}
           <button
             onClick={onToggle}
-            className="flex items-center justify-center w-full py-2 rounded-lg text-navy-400 hover:text-navy-900 hover:bg-sand-100 dark:hover:bg-navy-800/50 transition-colors cursor-pointer"
+            className="flex items-center justify-center w-full py-2 rounded-full text-navy-400 hover:text-navy-900 hover:bg-sand-200/60 dark:hover:bg-navy-800/50 transition-colors cursor-pointer"
           >
             {open ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
           </button>

@@ -44,7 +44,12 @@ export default function PageShell({
 
       <div className="page-rule mb-5" />
 
-      {children}
+      {/* The body sits on the site's --bg-3 band, bleeding to the page edge;
+          the header above stays on the backdrop. Cards are white on the band,
+          which is the site's section--alt. */}
+      <div className="page-band -mx-6 lg:-mx-8 px-6 lg:px-8 pt-5 pb-8 min-h-[60vh]">
+        {children}
+      </div>
     </motion.div>
   );
 }

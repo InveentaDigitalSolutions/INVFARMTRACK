@@ -242,6 +242,19 @@
       radial-gradient(45% 40% at 92% 12%, rgba(196, 217, 62, 0.10), transparent 70%);
   }
 
+  /* The site's section--alt: a warm band that white and glass cards sit on.
+     Rounded at the top so it reads as a sheet laid over the backdrop rather
+     than a hard cut. */
+  .page-band {
+    background: var(--color-sand-100);
+    border-top: 1px solid var(--color-line);
+    border-radius: 22px 22px 0 0;
+  }
+  .dark .page-band {
+    background: rgba(255, 255, 255, 0.03);
+    border-top-color: rgba(255, 255, 255, 0.06);
+  }
+
   /* --- Actions ----------------------------------------------------------
      Primary is moss, pill, white text, lifting 2px on hover. Ghost is a
      hairline that fills white. Both from §5. */

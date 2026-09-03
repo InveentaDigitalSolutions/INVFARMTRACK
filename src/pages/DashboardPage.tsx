@@ -238,7 +238,7 @@ export default function DashboardPage() {
 
             {fxOpen && (
               <div
-                className="glass-card absolute right-0 top-full mt-2 z-30 rounded-[22px]
+                className="absolute right-0 top-full mt-2 z-30 rounded-[22px] bg-white border border-sand-200
                   shadow-[0_50px_90px_-40px_rgba(21,31,45,0.45)]"
               >
                 <RateHistoryChart rows={fxRows} onClose={closeFx} />
@@ -259,6 +259,7 @@ export default function DashboardPage() {
           worked out shows a dash, and a comparison appears only when there is
           a real prior period — the previous version claimed "+23% vs 2025-S1"
           for a nursery with no 2025 season on file. */}
+      <div className="page-band -mx-5 lg:-mx-7 px-5 lg:px-7 pt-5 pb-8">
       <motion.div variants={item} className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mb-5">
         <StatCard
           variant="hero"
@@ -573,6 +574,7 @@ export default function DashboardPage() {
           </div>
         </motion.div>
       </div>
+    </div>
     </motion.div>
   );
 }

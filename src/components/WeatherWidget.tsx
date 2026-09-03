@@ -260,7 +260,7 @@ export default function WeatherWidget({ compact = false, className = "" }: Weath
     return (
       <div className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-sand-100 dark:bg-navy-800/50 ${className}`}>
         {getWeatherIcon(current.weatherCode, "w-3.5 h-3.5")}
-        <span className="text-[13px] font-semibold text-white">{current.temperature}°C</span>
+        <span className="text-[13px] font-semibold text-navy-900">{current.temperature}°C</span>
         <Droplets className="w-3 h-3 text-blue-400 ml-1" />
         <span className="text-[11px] text-navy-400">{current.humidity}%</span>
       </div>
