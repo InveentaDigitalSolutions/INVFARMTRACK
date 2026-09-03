@@ -107,7 +107,7 @@ export default function MetricTile({
         <div className="mt-2 pt-2 border-t border-sand-200/70 space-y-1">
           {comparison && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] uppercase tracking-wider text-navy-400">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-navy-400">
                 {comparison.label}
               </span>
               <span
@@ -121,7 +121,7 @@ export default function MetricTile({
           )}
           {context && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] uppercase tracking-wider text-navy-400">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-navy-400">
                 {context.label}
               </span>
               <span className="text-[12px] text-navy-600 tabular-nums">{context.value}</span>

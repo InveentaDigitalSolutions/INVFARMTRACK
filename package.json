@@ -78,7 +78,10 @@
     "check-theme": "node scripts/test/check-theme-owner.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^5.3.0",
     "@fontsource-variable/playfair-display": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@hookform/resolvers": "^5.2.2",
     "@microsoft/power-apps": "^1.0.4",

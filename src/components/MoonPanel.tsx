@@ -85,7 +85,7 @@ export default function MoonPanel({ dateISO, className = "" }: MoonPanelProps) {
           ["Next new", shortDate(nextNew)],
         ].map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between gap-2">
-            <dt className="text-[10px] uppercase tracking-[0.09em] text-navy-300">{label}</dt>
+            <dt className="text-[10px] uppercase font-mono tracking-[0.09em] text-navy-300">{label}</dt>
             <dd className="text-[11px] font-medium text-navy-600 tabular-nums">{value}</dd>
           </div>
         ))}

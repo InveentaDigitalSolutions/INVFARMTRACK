@@ -1,11 +1,14 @@
-/* Fonts are bundled, not fetched. The Power Apps player enforces
-   style-src 'self' 'unsafe-inline', so a Google Fonts <link> is blocked
-   outright and the app silently falls back to system faces. */
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
-@import "@fontsource-variable/playfair-display/wght.css";
+/* The three faces of the Broton Verde identity — Fraunces for display, Inter
+   Tight for body and the wordmark, IBM Plex Mono for labels and identifiers.
+   Bundled, not linked: the brand spec gives a Google Fonts URL, but the Power
+   Apps player enforces style-src 'self' 'unsafe-inline', so that <link> is
+   blocked outright and the app falls back to system faces without saying so.
+   Fraunces needs its optical-size axis, which is what the spec's opsz 144 is. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/inter-tight/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
 @import "tailwindcss";
 
@@ -31,8 +34,8 @@
   --color-navy-100: #d8dfe8;
   --color-navy-200: #b0becf;
   --color-navy-300: #7e92ab;
-  --color-navy-400: #566d8a;
-  --color-navy-500: #3a506b;
+  --color-navy-400: #7b8590;  /* --mute  labels, captions */
+  --color-navy-500: #3e4a55;  /* --ink-2 body text */
   --color-navy-600: #2c3e55;
   --color-navy-700: #1f2f42;
   --color-navy-800: #1b2838;
@@ -56,16 +59,19 @@
   --color-green-300: #88c48a;
   --color-green-400: #5aaa5d;
   --color-green-500: #3d8b40;
-  --color-green-600: #2d6e30;
+  --color-green-600: #2f6b3c;  /* --green  moss, primary button */
   --color-green-700: #245728;
   --color-green-800: #1e4622;
   --color-green-900: #1a3a1d;
   --color-green-950: #0d1f10;
 
-  --color-sand-50: #fafaf8;
-  --color-sand-100: #f4f3f0;
-  --color-sand-200: #eae8e3;
-  --color-sand-300: #d6d3cc;
+  /* Warm paper, from the brand spec. The ramp keeps the `sand-*` names so
+     every existing call site moves onto the identity at once; 200 and 300 are
+     the spec's rgba(21,31,45,.10) and .18 hairlines resolved over the ground. */
+  --color-sand-50: #f5f3ec;   /* --bg   page ground */
+  --color-sand-100: #eeebe2;  /* --bg-3 quiet bands */
+  --color-sand-200: #dfded9;  /* --line */
+  --color-sand-300: #cdcdca;  /* --line-2 */
 
   --color-red-50: #fef2f2;
   --color-red-100: #fde8e8;
@@ -89,13 +95,42 @@
   --color-surface-alt: var(--color-sand-100);
   --color-surface-card: #ffffff;
   --color-text-primary: var(--color-navy-900);
-  --color-text-secondary: var(--color-navy-500);
+  --color-text-secondary: var(--color-navy-500);  /* --ink-2 #3e4a55 */
   --color-text-muted: var(--color-navy-400);
-  --color-border: var(--color-sand-200);
+  --color-border: var(--color-sand-200);          /* --line resolved */
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Display serif — page titles and hero figures only. Never body copy. */
-  --font-display: "Playfair Display Variable", "Playfair Display", ui-serif, Georgia, serif;
+  /* --- Brand roles the spec names but Tailwind has no home for ---------- */
+  --color-moss: #2f6b3c;        /* primary action */
+  --color-moss-2: #3d8b40;      /* italic accents in headings, links, chart lines */
+  --color-lime-ink: #7f9228;    /* lime that reads as text on paper */
+  --color-line: rgba(21, 31, 45, 0.10);
+  --color-line-2: rgba(21, 31, 45, 0.18);
+  --color-glass: rgba(255, 255, 255, 0.55);
+  --color-glass-2: rgba(255, 255, 255, 0.72);
+  --color-glass-line: rgba(255, 255, 255, 0.75);
+
+  /* --- Type ------------------------------------------------------------
+     Inter Tight carries body and the wordmark; Fraunces is display only;
+     IBM Plex Mono is labels, eyebrows, table heads and identifiers.
+
+     One deliberate departure from the spec: it sets body at 17px/300, which
+     is right for a marketing page and too thin for a screen of tables and
+     figures. Body here is Inter Tight 400 at the app's operational sizes, and
+     300 is kept for display and lead copy. Everything else — the faces, the
+     roles, the letter-spacing — is the spec. */
+  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Shape ------------------------------------------------------------
+     22px on cards and frames, 16px on tiles, 999px on pills. Re-pointing the
+     scale moves every `rounded-xl` in the app onto the identity at once. */
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 22px;
+
+  --shadow-card: 0 30px 60px -30px rgba(21, 31, 45, 0.35);
+  --shadow-frame: 0 50px 90px -40px rgba(21, 31, 45, 0.45);
 }
 
 /* A horizontal tab row scrolls on a phone; its scrollbar is noise on top of
@@ -109,8 +144,50 @@
 @layer base {
   body {
     @apply bg-surface text-text-primary font-sans antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 400;
   }
+
+  /* Display is Fraunces at its 144 optical size, Light, tightened — the spec's
+     H1/H2 setting. Weight is set here rather than per call site so a heading
+     cannot quietly go semibold and stop looking like the brand. */
+  .font-display {
+    font-variation-settings: "opsz" 144;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  /* The one italic phrase a display heading is allowed, in moss. */
+  .font-display em,
+  .display-accent {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--color-moss-2);
+  }
+
+  /* Labels, eyebrows and table heads: IBM Plex Mono 500, 11px, 0.14em. */
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-text-muted);
+  }
+
+  /* The wordmark: Inter Tight 700, -0.035em, one space, never italic.
+     `Verde` is lime in both themes — the spec says the lime never changes. */
+  .brand-wordmark {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .brand-wordmark em {
+    font-style: normal;
+    color: var(--color-lime-400);
+  }
+
+  ::selection { background: var(--color-lime-400); color: var(--color-navy-900); }
 
   /* Dark mode overrides */
   .dark .dark\:bg-d-surface { background-color: #151f2d; }

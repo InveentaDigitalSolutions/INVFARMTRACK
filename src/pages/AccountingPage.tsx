@@ -277,7 +277,7 @@ function AgingStrip({ buckets, color }: { buckets: ReturnType<typeof buildAging>
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
       {cells.map((c) => (
         <div key={c.label} className={`rounded-xl border ${c.tone} px-3 py-2.5`}>
-          <p className="text-[10px] font-bold uppercase tracking-wider opacity-70">{c.label}</p>
+          <p className="text-[10px] font-bold uppercase font-mono tracking-wider opacity-70">{c.label}</p>
           <p className="text-[15px] font-bold mt-0.5 tabular-nums">{fmt(c.v)}</p>
           <p className="text-[10px] opacity-60 mt-0.5">{total > 0 ? `${Math.round((c.v / total) * 100)}% of ${color === "green" ? "AR" : "AP"}` : "0%"}</p>
         </div>
@@ -478,16 +478,16 @@ export default function AccountingPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Income</p>
+                <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Income</p>
                 <p className="text-[22px] font-bold text-green-700 tabular-nums">{fmt(monthIncomeUSD)}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Expenses</p>
+                <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Expenses</p>
                 <p className="text-[22px] font-bold text-red-600 tabular-nums">{fmt(monthExpensesUSD)}</p>
               </div>
             </div>
             <div className="mt-3 pt-3 border-t border-sand-100">
-              <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Net</p>
+              <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Net</p>
               <p className={`text-[22px] font-bold tabular-nums ${monthIncomeUSD - monthExpensesUSD >= 0 ? "text-navy-900" : "text-red-600"}`}>
                 {fmt(monthIncomeUSD - monthExpensesUSD)}
               </p>
@@ -703,7 +703,7 @@ export default function AccountingPage() {
                     <p className="text-[13px] font-semibold text-navy-900">{a.name}</p>
                     <p className="text-[11px] text-navy-400 font-mono">{a.bank} · {a.accountNumber}</p>
                     <div className="mt-3 pt-3 border-t border-sand-100">
-                      <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Balance</p>
+                      <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Balance</p>
                       <p className="text-[20px] font-bold text-navy-900 tabular-nums mt-0.5">{fmt(bal, a.currency)}</p>
                       <p className="text-[10px] text-navy-400 mt-0.5">opening {fmt(a.openingBalance, a.currency)}</p>
                     </div>
@@ -805,17 +805,17 @@ export default function AccountingPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">ISV Collected (sales)</p>
+                <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">ISV Collected (sales)</p>
                 <p className="text-[24px] font-bold text-green-700 tabular-nums mt-1">{fmt(isvCollected)}</p>
                 <p className="text-[11px] text-navy-400 mt-1">15% on customer invoices</p>
               </div>
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">ISV Paid (purchases)</p>
+                <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">ISV Paid (purchases)</p>
                 <p className="text-[24px] font-bold text-red-600 tabular-nums mt-1">{fmt(isvPaid)}</p>
                 <p className="text-[11px] text-navy-400 mt-1">15% on supplier bills</p>
               </div>
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <p className="text-[10px] uppercase tracking-wider text-navy-400 font-bold">Net Payable to SAR</p>
+                <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Net Payable to SAR</p>
                 <p className={`text-[24px] font-bold tabular-nums mt-1 ${net >= 0 ? "text-navy-900" : "text-green-700"}`}>{fmt(Math.abs(net))}</p>
                 <p className="text-[11px] text-navy-400 mt-1">{net >= 0 ? "owed to SAR" : "credit (refundable)"}</p>
               </div>
@@ -824,7 +824,7 @@ export default function AccountingPage() {
               <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2"><Percent className="w-4 h-4 text-navy-500" /> ISV Detail</h3>
               <table className="w-full text-[12px]">
                 <thead>
-                  <tr className="text-left text-[10px] font-bold uppercase tracking-wider text-navy-500 border-b border-sand-100">
+                  <tr className="text-left text-[10px] font-bold uppercase font-mono tracking-wider text-navy-500 border-b border-sand-100">
                     <th className="py-2">Document</th><th className="py-2">Counterparty</th><th className="py-2">Date</th>
                     <th className="py-2 text-right">Subtotal</th><th className="py-2 text-right">ISV</th>
                   </tr>

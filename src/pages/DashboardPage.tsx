@@ -170,7 +170,7 @@ export default function DashboardPage() {
         className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 mb-6 pl-12 md:pl-0"
       >
         <div>
-          <h1 className="font-display text-[32px] leading-tight font-semibold text-navy-900 tracking-tight">
+          <h1 className="font-display text-[32px] text-navy-900">
             Dashboard
           </h1>
           <p className="text-[12px] text-navy-400">
@@ -208,7 +208,7 @@ export default function DashboardPage() {
             >
               <DollarSign className="w-4 h-4 text-lime-400 shrink-0" />
               <div className="flex items-baseline gap-1.5">
-                <span className="text-[10px] text-white/45 uppercase tracking-[0.1em]">USD/HNL</span>
+                <span className="text-[10px] text-white/45 uppercase font-mono tracking-[0.1em]">USD/HNL</span>
                 <span className="text-[15px] font-bold text-white tabular-nums">
                   {fxLoading ? "…" : exchangeRate ? `L ${exchangeRate.value.toFixed(4)}` : "—"}
                 </span>

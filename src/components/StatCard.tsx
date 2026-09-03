@@ -144,7 +144,7 @@ export default function StatCard({
     return (
       <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-navy-800 p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] text-white/55 font-semibold uppercase tracking-[0.14em]">
+          <p className="text-[10px] text-white/55 font-semibold uppercase font-mono tracking-[0.14em]">
             {label}
           </p>
           <Icon className="w-4 h-4 text-lime-300/70 shrink-0" />
@@ -176,7 +176,7 @@ export default function StatCard({
   return (
     <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] hover:shadow-sm transition-shadow ${className}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[10px] text-navy-400 font-semibold uppercase tracking-[0.14em] leading-tight">
+        <p className="text-[10px] text-navy-400 font-semibold uppercase font-mono tracking-[0.14em] leading-tight">
           {label}
         </p>
         <div

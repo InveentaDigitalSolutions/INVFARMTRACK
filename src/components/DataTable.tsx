@@ -255,7 +255,7 @@ export default function DataTable<T extends Record<string, unknown>>({
             </button>
             {showColumnPicker && (
               <div className="absolute z-20 mt-1.5 left-0 w-52 p-1.5 rounded-lg border border-sand-200 bg-white shadow-lg">
-                <p className="px-2 py-1 text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em]">
+                <p className="px-2 py-1 text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em]">
                   Columns
                 </p>
                 {columns.map((col) => (
@@ -315,7 +315,7 @@ export default function DataTable<T extends Record<string, unknown>>({
         <div className="flex items-center gap-4 px-4 py-2 border-b border-sand-100 bg-sand-50/40">
           {showLimits && (
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em] mr-0.5">
+              <span className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em] mr-0.5">
                 Show
               </span>
               {([
@@ -341,7 +341,7 @@ export default function DataTable<T extends Record<string, unknown>>({
 
           {hasHeatmap && (
             <div className="flex items-center gap-2 ml-auto">
-              <span className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em]">
+              <span className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em]">
                 Heatmap
               </span>
               <span
@@ -375,7 +375,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                     <th
                       key={col.key}
                       onClick={canSort ? () => toggleSort(col.key) : undefined}
-                      className={`px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                      className={`px-4 py-2.5 text-[10px] font-semibold uppercase font-mono tracking-[0.08em] ${
                         col.numeric ? "text-right" : "text-left"
                       } ${active ? "text-navy-700" : "text-navy-400"} ${
                         canSort ? "cursor-pointer select-none hover:text-navy-600 transition-colors" : ""
@@ -394,7 +394,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                   );
                 })}
                 {(onEdit || onDelete) && (
-                  <th className="sticky right-0 z-20 px-4 py-2.5 text-right text-[10px] font-semibold text-navy-400 uppercase tracking-[0.08em] w-20 bg-sand-50 border-l border-sand-200/70">
+                  <th className="sticky right-0 z-20 px-4 py-2.5 text-right text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.08em] w-20 bg-sand-50 border-l border-sand-200/70">
                     Actions
                   </th>
                 )}

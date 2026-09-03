@@ -24,7 +24,7 @@ interface CardProps {
 }
 
 const tierStyles: Record<CardTier, string> = {
-  raised: "bg-white rounded-xl border border-sand-200 shadow-[0_1px_2px_rgba(21,31,45,0.04),0_8px_24px_-12px_rgba(21,31,45,0.18)]",
+  raised: "bg-white rounded-xl border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)]",
   plain: "bg-white rounded-xl border border-sand-200",
   quiet: "bg-transparent border-t border-sand-100 rounded-none",
 };

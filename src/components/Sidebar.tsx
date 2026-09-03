@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import markLight from "../assets/brand/mark-light.svg";
 import {
-  Leaf,
   LayoutDashboard,
   Sprout,
   PackageSearch,
@@ -91,24 +90,31 @@ export default function Sidebar({
       transition={{ duration: 0.2, ease: "easeInOut" }}
       className="relative flex flex-col bg-navy-900 h-screen shrink-0 border-r border-navy-800/50"
     >
-      {/* Logo */}
-      <div className={`flex items-center gap-3 py-4 ${open ? "px-4" : "px-2 justify-center"}`}>
-        <div className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-lime-400 to-green-500 shadow-lg shadow-lime-400/20 shrink-0 ${open ? "w-12 h-12" : "w-10 h-10"}`}>
-          <Leaf className={`text-navy-900 ${open ? "w-6 h-6" : "w-5 h-5"}`} />
-        </div>
-        {open && (
+      {/*
+        The identity is a wordmark. No leaf, no tile, no symbol — the brand
+        spec is explicit about it, and this used to be a lime gradient tile
+        with a leaf in it. Collapsed, the mark reduces to "B V" rather than
+        reintroducing a glyph. Lime never changes; on this dark ground
+        "Broton" is white, which is the spec's dark variant.
+      */}
+      <div className={`flex items-center py-7 ${open ? "px-5" : "px-2 justify-center"}`}>
+        {open ? (
           <motion.div
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             className="overflow-hidden"
           >
-            <p className="text-[14px] font-bold text-white tracking-tight leading-tight">
-              Broton <span className="text-lime-400">Verde</span>
+            <p className="brand-wordmark text-[26px] text-white leading-none">
+              Broton <em>Verde</em>
             </p>
-            <p className="text-[9px] text-navy-500 tracking-[0.12em] uppercase mt-0.5">
+            <p className="label mt-1.5 text-[9px] tracking-[0.14em] text-navy-400">
               Nursery Intelligence
             </p>
           </motion.div>
+        ) : (
+          <p className="brand-wordmark text-[20px] text-white leading-none" aria-label="Broton Verde">
+            B<em>V</em>
+          </p>
         )}
       </div>
 
@@ -117,7 +123,7 @@ export default function Sidebar({
         {navSections.map((section) => (
           <div key={section.label}>
             {open && (
-              <p className="text-[10px] text-navy-300 uppercase tracking-[0.15em] font-semibold px-3 mb-1.5">
+              <p className="text-[10px] text-navy-300 uppercase font-mono tracking-[0.15em] font-semibold px-3 mb-1.5">
                 {section.label}
               </p>
             )}

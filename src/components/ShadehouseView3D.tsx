@@ -269,7 +269,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
 
       {/* Layer strip */}
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-navy-400 dark:text-d-secondary uppercase tracking-[0.12em] mr-1">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-navy-400 dark:text-d-secondary uppercase font-mono tracking-[0.12em] mr-1">
           <Layers className="w-3.5 h-3.5" />
           Layers
         </span>
@@ -373,7 +373,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
         >
           <Droplets className="w-3 h-3" />
           Irrigation
-          <span className="text-[9px] uppercase tracking-[0.1em] font-bold">unavailable</span>
+          <span className="text-[9px] uppercase font-mono tracking-[0.1em] font-bold">unavailable</span>
         </span>
 
         {showSun && arc && sunNow && (
@@ -414,7 +414,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
               {running.length} irrigating · {totalFlow.toFixed(1)} L/min
             </span>
             {/* Provenance is never implied. The feed says what it is. */}
-            <span className="text-[10px] font-semibold text-sky-600/70 uppercase tracking-wider">
+            <span className="text-[10px] font-semibold text-sky-600/70 uppercase font-mono tracking-wider">
               simulated
             </span>
           </span>
@@ -423,7 +423,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
 
       {/* Lens strip — same geometry, different question. */}
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-navy-400 dark:text-d-secondary uppercase tracking-[0.12em] mr-1">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-navy-400 dark:text-d-secondary uppercase font-mono tracking-[0.12em] mr-1">
           <Eye className="w-3.5 h-3.5" />
           View by
         </span>
@@ -472,7 +472,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
               <span className="text-[17px] font-bold text-white">{fmtHour(sunHour)}</span>
               {followNow && (
                 <span className="px-1.5 py-0.5 rounded bg-lime-400/15 text-[9px] font-semibold
-                                 uppercase tracking-[0.1em] text-lime-300">
+                                 uppercase font-mono tracking-[0.1em] text-lime-300">
                   Now
                 </span>
               )}
@@ -666,7 +666,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
                   {selectedReading.status === "stale" &&
                     ` · ${Math.round(selectedReading.ageMs / 1000)}s since contact`}
                 </span>
-                <span className="ml-auto text-[9px] font-semibold text-white/35 uppercase tracking-wider">
+                <span className="ml-auto text-[9px] font-semibold text-white/35 uppercase font-mono tracking-wider">
                   {selectedReading.feed}
                 </span>
               </div>

@@ -607,7 +607,7 @@ export default function FormModal({
                   if (shown.length === 0) return null;
                   return (
                   <div key={gi}>
-                    <p className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em] mb-3">
+                    <p className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em] mb-3">
                       {group.title}
                     </p>
                     <div className={`grid ${colsClass[group.columns ?? 2]} gap-4`}>

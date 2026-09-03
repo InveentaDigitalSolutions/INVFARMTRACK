@@ -82,7 +82,7 @@ export default function RateHistoryChart({ rows, onClose }: RateHistoryChartProp
     <div className="w-[344px] p-3.5">
       <div className="flex items-start justify-between gap-3 mb-2.5">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.1em] text-white/45">
+          <p className="text-[10px] uppercase font-mono tracking-[0.1em] text-white/45">
             Lempira per US dollar
           </p>
           {shown ? (

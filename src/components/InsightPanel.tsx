@@ -95,12 +95,12 @@ export default function InsightPanel({
     >
       <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-lime-400/15 ring-1 ring-lime-400/25">
         <Lightbulb className="w-3 h-3 text-lime-300" />
-        <span className="text-[10px] font-semibold text-lime-300 uppercase tracking-[0.14em]">
+        <span className="text-[10px] font-semibold text-lime-300 uppercase font-mono tracking-[0.14em]">
           {insight.eyebrow}
         </span>
       </span>
 
-      <h3 className="font-display text-[30px] leading-[1.1] font-semibold text-white mt-4 tracking-tight">
+      <h3 className="font-display text-[30px] text-white mt-4">
         {insight.headline}
       </h3>
       <p className="text-[12px] text-white/60 mt-1.5">{insight.standfirst}</p>
@@ -109,7 +109,7 @@ export default function InsightPanel({
         <span className="text-[42px] leading-none font-bold text-lime-300 tracking-[-0.025em] tabular-nums">
           {insight.figure}
         </span>
-        <span className="text-[11px] text-white/50 uppercase tracking-[0.12em]">
+        <span className="text-[11px] text-white/50 uppercase font-mono tracking-[0.12em]">
           {insight.figureNote}
         </span>
       </div>
@@ -117,7 +117,7 @@ export default function InsightPanel({
       <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 mt-5 pt-5 border-t border-white/10">
         {insight.stats.map((s) => (
           <div key={s.label}>
-            <p className="text-[10px] uppercase tracking-[0.1em] text-white/45">{s.label}</p>
+            <p className="text-[10px] uppercase font-mono tracking-[0.1em] text-white/45">{s.label}</p>
             <p
               className={`text-[17px] font-semibold tabular-nums leading-tight truncate ${
                 s.tone === "bad" ? "text-red-300" : s.tone === "good" ? "text-lime-300" : "text-white"

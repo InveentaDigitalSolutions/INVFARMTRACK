@@ -97,7 +97,7 @@ export default function MoonSection({ dateISO }: { dateISO?: string }) {
             ["Up today", `${k.hoursUp.toFixed(1)} h`],
           ].map(([label, value]) => (
             <div key={label}>
-              <dt className="text-[9px] uppercase tracking-[0.09em] text-navy-300">{label}</dt>
+              <dt className="text-[9px] uppercase font-mono tracking-[0.09em] text-navy-300">{label}</dt>
               <dd className="font-medium text-navy-700 tabular-nums">{value}</dd>
             </div>
           ))}
@@ -168,7 +168,7 @@ export default function MoonSection({ dateISO }: { dateISO?: string }) {
                     d.isToday ? "bg-navy-900" : d.isTurning ? "bg-sand-100 ring-1 ring-sand-300/70" : ""
                   }`}
                 >
-                  <span className={`text-[9px] uppercase tracking-[0.06em] h-3 ${
+                  <span className={`text-[9px] uppercase font-mono tracking-[0.06em] h-3 ${
                     d.isToday ? "text-white/50" : "text-navy-300"}`}>
                     {startsMonth ? monthOf(d.dateISO) : ""}
                   </span>

@@ -299,7 +299,7 @@ export default function InvoiceGenerator({
             <>
               {/* CAI Number selection */}
               <div>
-                <p className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em] mb-2">
+                <p className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em] mb-2">
                   Fiscal — CAI Number
                 </p>
                 <div className="flex items-center gap-3">
@@ -324,7 +324,7 @@ export default function InvoiceGenerator({
 
               {/* Exchange rate */}
               <div>
-                <p className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em] mb-2">
+                <p className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em] mb-2">
                   Exchange Rate (HNL / USD)
                 </p>
                 <div className="flex items-center gap-3">
@@ -348,7 +348,7 @@ export default function InvoiceGenerator({
 
               {/* Invoice preview table */}
               <div>
-                <p className="text-[10px] font-semibold text-navy-400 uppercase tracking-[0.1em] mb-2">
+                <p className="text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.1em] mb-2">
                   Invoice Lines (BANCO — Export Prices)
                 </p>
                 <div className="overflow-x-auto rounded-lg border border-sand-200/80">

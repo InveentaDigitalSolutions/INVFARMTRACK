@@ -23,7 +23,7 @@ export default function CapacityPreview({ plant }: CapacityPreviewProps) {
 
   return (
     <div className="mt-2 rounded-lg bg-sand-50 border border-sand-200 px-3 py-2">
-      <p className="text-[10px] uppercase tracking-[0.09em] text-navy-400 mb-1.5">
+      <p className="text-[10px] uppercase font-mono tracking-[0.09em] text-navy-400 mb-1.5">
         On the ground that works out as
       </p>
       <div className="flex flex-wrap gap-x-4 gap-y-1">

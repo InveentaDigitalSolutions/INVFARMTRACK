@@ -33,7 +33,7 @@ export default function PageShell({
             <Icon className="w-[19px] h-[19px] text-lime-400" />
           </div>
           <div>
-            <h1 className="font-display text-[32px] leading-tight font-semibold text-navy-900 tracking-tight">
+            <h1 className="font-display text-[32px] text-navy-900">
               {title}
             </h1>
             <p className="text-[12px] text-navy-400">{subtitle}</p>

@@ -416,26 +416,26 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-[12px]">
                   <div>
-                    <p className="text-navy-400 text-[10px] uppercase tracking-wider">State</p>
+                    <p className="text-navy-400 text-[10px] uppercase font-mono tracking-wider">State</p>
                     <div className="flex items-center gap-1.5 mt-1">
                       <div className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: stateColors[selectedBed.state].fill }} />
                       <span className="font-semibold text-navy-800">{stateColors[selectedBed.state].label}</span>
                     </div>
                   </div>
                   <div>
-                    <p className="text-navy-400 text-[10px] uppercase tracking-wider">Variety</p>
+                    <p className="text-navy-400 text-[10px] uppercase font-mono tracking-wider">Variety</p>
                     <p className="font-semibold text-navy-800 mt-1">{selectedBed.variety || "—"}</p>
                   </div>
                   <div>
-                    <p className="text-navy-400 text-[10px] uppercase tracking-wider">Planted</p>
+                    <p className="text-navy-400 text-[10px] uppercase font-mono tracking-wider">Planted</p>
                     <p className="font-semibold text-navy-800 mt-1">{selectedBed.plantedDate || "—"}</p>
                   </div>
                   <div>
-                    <p className="text-navy-400 text-[10px] uppercase tracking-wider">Expected Harvest</p>
+                    <p className="text-navy-400 text-[10px] uppercase font-mono tracking-wider">Expected Harvest</p>
                     <p className="font-semibold text-navy-800 mt-1">{selectedBed.expectedHarvest || "—"}</p>
                   </div>
                   <div>
-                    <p className="text-navy-400 text-[10px] uppercase tracking-wider">Notes</p>
+                    <p className="text-navy-400 text-[10px] uppercase font-mono tracking-wider">Notes</p>
                     <p className="font-semibold text-navy-800 mt-1">{selectedBed.notes || "—"}</p>
                   </div>
                 </div>

@@ -45,7 +45,7 @@ function ago(date: unknown, today: string): string {
 function Instrument({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">{label}</p>
+      <p className="text-[9px] font-semibold uppercase font-mono tracking-[0.12em] text-white/35">{label}</p>
       <p className="text-[12px] text-white/90 tabular-nums truncate" title={hint ?? value}>{value}</p>
     </div>
   );
@@ -62,7 +62,7 @@ function LogLine({
 }) {
   return (
     <div className="flex items-baseline gap-2 py-1 border-b border-white/5 last:border-0">
-      <span className="w-[4.6rem] shrink-0 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/35">
+      <span className="w-[4.6rem] shrink-0 text-[9px] font-semibold uppercase font-mono tracking-[0.1em] text-white/35">
         {label}
       </span>
       {entry ? (
@@ -179,7 +179,7 @@ export default function BedCockpit({
 
       {/* What has been done to it. */}
       <div className="px-4 pb-3">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/30 mb-1">
+        <p className="text-[9px] font-semibold uppercase font-mono tracking-[0.14em] text-white/30 mb-1">
           Last recorded
         </p>
         <LogLine label="Planting" entry={latest("planting")} today={onDate} />
@@ -190,7 +190,7 @@ export default function BedCockpit({
       </div>
 
       <div className="px-4 pb-3">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/30 mb-1">
+        <p className="text-[9px] font-semibold uppercase font-mono tracking-[0.14em] text-white/30 mb-1">
           Treatments · last three
         </p>
         {treatments.length === 0 ? (

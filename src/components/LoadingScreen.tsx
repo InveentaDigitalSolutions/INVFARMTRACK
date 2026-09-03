@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Leaf } from "lucide-react";
 import markLight from "../assets/brand/mark-light.svg";
 
 interface LoadingScreenProps {
@@ -21,27 +20,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
       {/* Logo animation */}
       <motion.div className="relative flex flex-col items-center">
-        {/* Leaf icon with glow */}
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8"
-        >
-          <motion.div
-            animate={{
-              boxShadow: [
-                "0 0 0 0 rgba(196, 217, 62, 0)",
-                "0 0 40px 10px rgba(196, 217, 62, 0.15)",
-                "0 0 0 0 rgba(196, 217, 62, 0)",
-              ],
-            }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.8 }}
-            className="flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-lime-400 to-green-500"
-          >
-            <Leaf className="w-10 h-10 text-navy-900" />
-          </motion.div>
-        </motion.div>
 
         {/* Brand name */}
         <motion.div
@@ -50,15 +28,14 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ delay: 0.4, duration: 0.6 }}
           className="text-center"
         >
-          <h1 className="text-3xl font-bold tracking-tight">
-            <span className="text-white">Broton </span>
-            <span className="text-lime-400">Verde</span>
+          <h1 className="brand-wordmark text-[56px] text-white leading-none">
+            Broton <em>Verde</em>
           </h1>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 0.5 }}
-            className="text-[11px] text-navy-500 tracking-[0.2em] uppercase mt-2"
+            className="text-[11px] text-navy-500 tracking-[0.2em] uppercase font-mono mt-2"
           >
             Digital Nursery Intelligence
           </motion.p>
@@ -89,7 +66,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ delay: 1.5, duration: 0.5 }}
           className="mt-16 flex items-center gap-1.5"
         >
-          <span className="text-[9px] text-navy-600 tracking-wider uppercase">Powered by</span>
+          <span className="text-[9px] text-navy-600 tracking-wider uppercase font-mono">Powered by</span>
           {/* Official wordmark from the Inveenta brand set — light variant, for
               dark backgrounds. This was a hand-built imitation in markup: a
               lime full stop and the word in a system font, which is neither

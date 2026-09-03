@@ -198,7 +198,7 @@ function Stat({
     : "text-navy-900";
   return (
     <div className="bg-white px-3.5 py-3">
-      <p className="text-[10px] uppercase tracking-wide text-navy-400">{label}</p>
+      <p className="text-[10px] uppercase font-mono tracking-wide text-navy-400">{label}</p>
       <p className={`text-[19px] font-semibold tabular-nums leading-tight ${colour}`}>{value}</p>
       {note && <p className="text-[10px] text-navy-400 mt-0.5">{note}</p>}
     </div>

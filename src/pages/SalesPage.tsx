@@ -453,7 +453,7 @@ export default function SalesPage() {
                           { label: "Ship date", value: s.date ? String(s.date).slice(5) : "—" },
                         ].map((f) => (
                           <div key={f.label}>
-                            <p className="text-[10px] uppercase tracking-wide text-navy-400">{f.label}</p>
+                            <p className="text-[10px] uppercase font-mono tracking-wide text-navy-400">{f.label}</p>
                             <p className="text-[14px] font-semibold text-navy-900 tabular-nums">{f.value}</p>
                           </div>
                         ))}
@@ -635,7 +635,7 @@ export default function SalesPage() {
                           style={{ height: `${(v / max) * 100}%` }}
                           title={`${labels[i]}: ${v.toLocaleString()}`}
                         />
-                        <span className="text-[10px] font-semibold text-navy-500 uppercase tracking-wide">{labels[i]}</span>
+                        <span className="text-[10px] font-semibold text-navy-500 uppercase font-mono tracking-wide">{labels[i]}</span>
                       </div>
                     ))}
                   </div>

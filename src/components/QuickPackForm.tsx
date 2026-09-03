@@ -221,7 +221,7 @@ export default function QuickPackForm({
       <div className="p-6">
         {/* Product section */}
         <div className="mb-6">
-          <p className="text-xs font-semibold text-navy-500 uppercase tracking-wider mb-3">
+          <p className="text-xs font-semibold text-navy-500 uppercase font-mono tracking-wider mb-3">
             Product
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -259,7 +259,7 @@ export default function QuickPackForm({
 
         {/* Packing details */}
         <div className="mb-6">
-          <p className="text-xs font-semibold text-navy-500 uppercase tracking-wider mb-3">
+          <p className="text-xs font-semibold text-navy-500 uppercase font-mono tracking-wider mb-3">
             Packing Details
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -322,7 +322,7 @@ export default function QuickPackForm({
 
         {/* Box details */}
         <div className="mb-6">
-          <p className="text-xs font-semibold text-navy-500 uppercase tracking-wider mb-3">
+          <p className="text-xs font-semibold text-navy-500 uppercase font-mono tracking-wider mb-3">
             Box Details
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -421,7 +421,7 @@ export default function QuickPackForm({
               className="mb-6 overflow-hidden"
             >
               <div className="p-4 bg-sand-50 rounded-xl border border-sand-200">
-                <p className="text-xs font-semibold text-navy-700 uppercase tracking-wider mb-3">
+                <p className="text-xs font-semibold text-navy-700 uppercase font-mono tracking-wider mb-3">
                   Preview — {boxCount} box{boxCount > 1 ? "es" : ""} will be created
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
