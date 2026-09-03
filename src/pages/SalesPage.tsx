@@ -398,7 +398,7 @@ export default function SalesPage() {
                   <option key={v} value={v}>{v}</option>
                 ))}
               </select>
-              <button onClick={shipmentForm.openCreate} className="btn-primary text-[12px] px-3 py-2 rounded-lg
+              <button onClick={shipmentForm.openCreate} className="btn-primary text-[12px] px-4 py-2
                                  inline-flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5" /> New shipment
               </button>

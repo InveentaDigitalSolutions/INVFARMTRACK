@@ -7,10 +7,10 @@ interface ViewToggleProps {
 
 export default function ViewToggle({ view, onChange }: ViewToggleProps) {
   return (
-    <div className="flex bg-sand-100 rounded-lg p-0.5">
+    <div className="segmented flex bg-sand-100 p-0.5">
       <button
         onClick={() => onChange("list")}
-        className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+        className={`p-1.5 transition-colors cursor-pointer ${
           view === "list"
             ? "segment-active shadow-sm"
             : "text-navy-400 hover:text-navy-600"
@@ -20,7 +20,7 @@ export default function ViewToggle({ view, onChange }: ViewToggleProps) {
       </button>
       <button
         onClick={() => onChange("grid")}
-        className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+        className={`p-1.5 transition-colors cursor-pointer ${
           view === "grid"
             ? "segment-active shadow-sm"
             : "text-navy-400 hover:text-navy-600"

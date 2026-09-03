@@ -360,12 +360,12 @@ export default function WeatherWidget({ compact = false, className = "" }: Weath
 
             {/* Forecast toggle */}
             <div className="px-4 pt-3 pb-2 flex items-center justify-between">
-              <div className="flex bg-sand-100 rounded-lg p-0.5">
+              <div className="segmented flex bg-sand-100 p-0.5">
                 {(["hourly", "daily"] as const).map((v) => (
                   <button
                     key={v}
                     onClick={() => setView(v)}
-                    className={`px-3 py-1.5 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                       view === v ? "segment-active shadow-sm" : "text-navy-400 hover:text-navy-600"
                     }`}
                   >

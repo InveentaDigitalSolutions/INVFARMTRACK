@@ -142,7 +142,7 @@ export default function MoonSection({ dateISO }: { dateISO?: string }) {
                 type="button"
                 onClick={() => setRangeKey(r.key)}
                 aria-pressed={rangeKey === r.key}
-                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer
+                className={`px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40 ${
                   rangeKey === r.key
                     ? "segment-active shadow-sm"

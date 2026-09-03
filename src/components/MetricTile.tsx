@@ -73,7 +73,7 @@ export interface MetricTileProps {
 }
 
 const TONES = {
-  default: "#3a506b",
+  default: "#3e4a55",
   good: "#5f6e20",
   warn: "#9a6b16",
   bad: "#9c4a3c",

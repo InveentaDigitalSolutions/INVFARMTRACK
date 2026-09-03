@@ -234,7 +234,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
                   y={area.y + 10}
                   textAnchor="middle"
                   className="sh-field-label"
-                  fill="#3a506b"
+                  fill="#3e4a55"
                   fontSize="9"
                   fontWeight="600"
                 >
@@ -281,7 +281,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
                           x={bx + bw / 2}
                           y={by + bedH + 9}
                           textAnchor="middle"
-                          fill={filtered ? "#566d8a" : "#d1d5db"}
+                          fill={filtered ? "#7b8590" : "#d1d5db"}
                           fontSize={bw > 8 ? "6" : "5"}
                         >
                           {bed.bedNumber}
@@ -462,7 +462,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
                             key={type}
                             onClick={() => setActivityFilter(isActive ? null : type)}
                             title={type}
-                            className={`p-1 rounded-md transition-colors cursor-pointer ${
+                            className={`p-1 transition-colors cursor-pointer ${
                               isActive
                                 ? `${config.bg} ${config.color}`
                                 : activityFilter

@@ -104,7 +104,7 @@ const shadehouses: ShadehouseData[] = [
 // Status colors
 const statusColors: Record<string, string> = {
   active: "#3d8b40",
-  empty: "#566d8a",
+  empty: "#7b8590",
   harvesting: "#f59e0b",
   irrigating: "#3b82f6",
   treating: "#dc2626",
@@ -210,13 +210,13 @@ export default function NurseryMap({
       if (bed.utilization >= 80) return "#3d8b40";
       if (bed.utilization >= 50) return "#c4d93e";
       if (bed.utilization > 0) return "#f59e0b";
-      return "#566d8a";
+      return "#7b8590";
     }
     if (activeLayers.has("plantings")) {
-      if (bed.status === "empty") return "#566d8a";
+      if (bed.status === "empty") return "#7b8590";
       return statusColors.active;
     }
-    return "#566d8a";
+    return "#7b8590";
   }, [activeLayers]);
 
   useEffect(() => {
@@ -303,7 +303,7 @@ export default function NurseryMap({
                 avgUtil,
                 primaryStatus,
                 primaryPlant,
-                color: field.beds.length > 0 ? getBedColor(field.beds[0]) : "#566d8a",
+                color: field.beds.length > 0 ? getBedColor(field.beds[0]) : "#7b8590",
               },
               geometry: {
                 type: "Polygon",
@@ -395,8 +395,8 @@ export default function NurseryMap({
             <div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid #eae8e3;">
               <div style="width:8px;height:8px;border-radius:2px;background:${getBedColor(bed)};"></div>
               <span style="font-size:11px;color:#1b2838;flex:1;">${bed.name}</span>
-              <span style="font-size:10px;color:#566d8a;">${bed.plant || "Empty"}</span>
-              <span style="font-size:10px;color:#566d8a;font-weight:600;">${bed.utilization}%</span>
+              <span style="font-size:10px;color:#7b8590;">${bed.plant || "Empty"}</span>
+              <span style="font-size:10px;color:#7b8590;font-weight:600;">${bed.utilization}%</span>
             </div>
           `).join("");
 
@@ -405,7 +405,7 @@ export default function NurseryMap({
             .setHTML(`
               <div style="font-family:Inter,sans-serif;padding:4px 0;">
                 <div style="font-size:13px;font-weight:700;color:#1b2838;margin-bottom:2px;">${props.name}</div>
-                <div style="font-size:11px;color:#566d8a;margin-bottom:8px;">${props.shadehouse} · ${props.bedCount} beds · ${props.avgUtil}% avg</div>
+                <div style="font-size:11px;color:#7b8590;margin-bottom:8px;">${props.shadehouse} · ${props.bedCount} beds · ${props.avgUtil}% avg</div>
                 ${bedsHtml}
               </div>
             `)
@@ -444,7 +444,7 @@ export default function NurseryMap({
             bedCount: field.beds.length, avgUtil,
             primaryStatus: field.beds[0]?.status || "empty",
             primaryPlant: field.beds[0]?.plant || "Empty",
-            color: field.beds.length > 0 ? getBedColor(field.beds[0]) : "#566d8a",
+            color: field.beds.length > 0 ? getBedColor(field.beds[0]) : "#7b8590",
           },
           geometry: {
             type: "Polygon",
@@ -518,7 +518,7 @@ export default function NurseryMap({
               { color: "#3b82f6", label: "Irrigating" },
               { color: "#dc2626", label: "Treatment" },
               { color: "#f59e0b", label: "Harvesting" },
-              { color: "#566d8a", label: "Empty" },
+              { color: "#7b8590", label: "Empty" },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-sm" style={{ backgroundColor: item.color }} />
@@ -594,7 +594,7 @@ export default function NurseryMap({
           { color: "#3b82f6", label: "Irrigating" },
           { color: "#dc2626", label: "Treatment" },
           { color: "#f59e0b", label: "Harvesting" },
-          { color: "#566d8a", label: "Empty" },
+          { color: "#7b8590", label: "Empty" },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-sm" style={{ backgroundColor: item.color }} />

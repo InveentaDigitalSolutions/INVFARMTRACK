@@ -47,7 +47,7 @@ const item = {
 /** Varieties are coloured by position, since the set is not known ahead. */
 // One ramp, navy through lime, so the donut reads as part of the same design
 // as every bar in the app rather than a second palette of assorted greens.
-const VARIETY_COLORS = ["#1f2f42", "#33465e", "#4a6280", "#667f57", "#8aa832", "#a3b835"];
+const VARIETY_COLORS = ["#2f6b3c", "#3d8b40", "#5aaa5d", "#88c48a", "#a3b835", "#c4d93e"];
 
 
 

@@ -1292,7 +1292,7 @@ function PlotLabel({
       <SceneText
         position={[0, -1.05, 0]}
         fontSize={0.62}
-        color="#566d8a"
+        color="#7b8590"
         weight={500}
         outlineWidth={0.05}
         outlineColor="#ffffff"

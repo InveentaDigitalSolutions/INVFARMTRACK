@@ -27,7 +27,7 @@ interface PlantingRow {
 
 /** Stable colour per variety, so a bed's history reads at a glance. */
 const PALETTE = [
-  "#7f9228", "#3a506b", "#a3b835", "#566d8a",
+  "#7f9228", "#3e4a55", "#a3b835", "#7b8590",
   "#c4d93e", "#2c3e55", "#8fc47e", "#7e92ab",
 ];
 function colourFor(plant: string, known: string[]): string {
@@ -106,14 +106,14 @@ export default function BedRotation() {
             {turned > 0 && ` · ${turned} turned over more than once`}
           </p>
         </div>
-        <div className="flex bg-sand-100 rounded-lg p-0.5" role="group" aria-label="Field">
+        <div className="segmented flex bg-sand-100 p-0.5" role="group" aria-label="Field">
           {fields.map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setField(f)}
               aria-pressed={active === f}
-              className={`px-3 py-1.5 text-[12px] font-medium rounded-md transition-colors cursor-pointer
+              className={`px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40 ${
                 active === f ? "segment-active shadow-sm" : "text-navy-400 hover:text-navy-600"
               }`}

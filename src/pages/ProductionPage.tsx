@@ -456,7 +456,7 @@ function ViewSwitch<T extends string>({ views, value, onChange, label }: {
           type="button"
           onClick={() => onChange(v.id)}
           aria-pressed={value === v.id}
-          className={`px-3 py-1.5 text-[12px] font-medium rounded-md transition-colors cursor-pointer
+          className={`px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer
             focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40 ${
             value === v.id ? "segment-active shadow-sm" : "text-navy-400 hover:text-navy-600"
           }`}

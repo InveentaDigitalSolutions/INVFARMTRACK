@@ -495,14 +495,14 @@ export default function InfrastructurePage() {
             <div className="mt-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-[13px] font-semibold text-navy-700">Layout</h3>
-                <div className="flex bg-sand-100 rounded-lg p-0.5" role="group" aria-label="Layout view">
+                <div className="segmented flex bg-sand-100 p-0.5" role="group" aria-label="Layout view">
                   {([["plan", "Plan"], ["3d", "3D"]] as const).map(([id, label]) => (
                     <button
                       key={id}
                       type="button"
                       onClick={() => setShView(id)}
                       aria-pressed={shView === id}
-                      className={`px-3 py-1.5 text-[12px] font-medium rounded-md transition-colors cursor-pointer
+                      className={`px-3 py-1.5 text-[12px] font-medium transition-colors cursor-pointer
                         focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40 ${
                         shView === id
                           ? "segment-active shadow-sm"

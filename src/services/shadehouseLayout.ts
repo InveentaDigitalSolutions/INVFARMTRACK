@@ -124,13 +124,22 @@ export interface PlotConfig {
   label: string;
 }
 
-// State colors matching the spec
+/**
+ * Bed states, on the brand palette.
+ *
+ * These were Tailwind's stock gray-300 / green-300 / teal-400 / amber-400 /
+ * red-300 — a ramp that read well at a 9px swatch but put a teal on the app's
+ * signature visual that existed nowhere else in the identity. The same five
+ * steps from the brand's own ramp: sand, light green, moss, lime, red. Lime as
+ * "harvest ready" is deliberate — it is the one place the accent means what
+ * the spec says it means, live and ready.
+ */
 export const stateColors: Record<string, { fill: string; label: string }> = {
-  empty: { fill: "#d1d5db", label: "Empty" },
-  planted: { fill: "#86efac", label: "Planted" },
-  growing: { fill: "#2dd4bf", label: "Growing" },
-  "harvest-ready": { fill: "#fbbf24", label: "Harvest Ready" },
-  issue: { fill: "#fca5a5", label: "Issue / Pest" },
+  empty: { fill: "#cdcdca", label: "Empty" },
+  planted: { fill: "#88c48a", label: "Planted" },
+  growing: { fill: "#3d8b40", label: "Growing" },
+  "harvest-ready": { fill: "#c4d93e", label: "Harvest Ready" },
+  issue: { fill: "#ef4444", label: "Issue / Pest" },
 };
 
 // Real shadehouse config — 1 shadehouse with 4 fields

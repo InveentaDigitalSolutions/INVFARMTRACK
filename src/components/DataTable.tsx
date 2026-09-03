@@ -300,8 +300,7 @@ export default function DataTable<T extends Record<string, unknown>>({
           {onAdd && (
             <button
               onClick={onAdd}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold text-navy-900
-                         btn-primary rounded-lg transition-colors cursor-pointer shadow-sm"
+              className="btn-primary flex items-center gap-1.5 px-4 py-2 text-[13px] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               {addLabel}

@@ -574,7 +574,7 @@ export default function FormModal({
           >
             <form
               onSubmit={handleSubmit}
-              className="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-sand-200/80 mb-8"
+              className="glass-card w-full max-w-2xl rounded-[22px] shadow-[0_50px_90px_-40px_rgba(21,31,45,0.45)] mb-8"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
@@ -638,7 +638,7 @@ export default function FormModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-[13px] font-semibold text-white bg-navy-800 rounded-lg
+                  className="btn-primary px-5 py-2.5 text-[13px]
                              hover:bg-navy-700 cursor-pointer transition-colors shadow-sm
                              focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
                 >
