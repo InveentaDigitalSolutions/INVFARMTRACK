@@ -89,7 +89,7 @@ export default function Sidebar({
     <motion.aside
       animate={{ width: open ? 240 : 72 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className="relative flex flex-col bg-white dark:bg-navy-900 h-screen shrink-0 border-r border-sand-200 dark:border-navy-800/50"
+      className="glass relative flex flex-col dark:bg-navy-900 h-screen shrink-0 border-r border-sand-200 dark:border-navy-800/50"
     >
       {/*
         The identity is a wordmark. No leaf, no tile, no symbol — the brand

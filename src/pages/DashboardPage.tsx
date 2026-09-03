@@ -330,7 +330,7 @@ export default function DashboardPage() {
             total and the "+18% YTD" were all asserted. */}
         <motion.div
           variants={item}
-          className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm"
+          className="glass-card rounded-xl p-5"
         >
           <div className="flex items-center justify-between mb-4">
             <div>
@@ -358,7 +358,7 @@ export default function DashboardPage() {
         {/* Harvest by variety donut */}
         <motion.div
           variants={item}
-          className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm"
+          className="glass-card rounded-xl p-5"
         >
           <p className="text-[13px] font-semibold text-navy-900 mb-1">Harvest by Variety</p>
           <p className="text-[11px] text-navy-400 mb-4">
@@ -400,7 +400,7 @@ export default function DashboardPage() {
             varies and can be acted on. */}
         <motion.div
           variants={item}
-          className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm"
+          className="glass-card rounded-xl p-5"
         >
           <p className="text-[13px] font-semibold text-navy-900 mb-1">Harvest by Field</p>
           <p className="text-[11px] text-navy-400 mb-4">
@@ -432,7 +432,7 @@ export default function DashboardPage() {
           </motion.div>
 
           {/* Shipments */}
-          <motion.div variants={item} className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+          <motion.div variants={item} className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[13px] font-semibold text-navy-900">Active Shipments</p>
               <Plane className="w-4 h-4 text-navy-300" />
@@ -462,7 +462,7 @@ export default function DashboardPage() {
           </motion.div>
 
           {/* Tasks */}
-          <motion.div variants={item} className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+          <motion.div variants={item} className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[13px] font-semibold text-navy-900">Next due</p>
               <CalendarDays className="w-4 h-4 text-navy-300" />
@@ -495,7 +495,7 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {/* Worker performance */}
-        <motion.div variants={item} className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+        <motion.div variants={item} className="glass-card rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <p className="text-[13px] font-semibold text-navy-900">Worker Performance</p>
@@ -533,7 +533,7 @@ export default function DashboardPage() {
         </motion.div>
 
         {/* Season overview */}
-        <motion.div variants={item} className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+        <motion.div variants={item} className="glass-card rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <p className="text-[13px] font-semibold text-navy-900">Season Overview</p>

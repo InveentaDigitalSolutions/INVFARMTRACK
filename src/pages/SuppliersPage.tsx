@@ -175,14 +175,14 @@ export default function SuppliersPage() {
       {(sup.bySupplier.length > 0 || sup.byCategory.length > 0) && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {sup.bySupplier.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Spend by supplier</h4>
               <p className="text-[11px] text-navy-400 mb-4">Purchase orders raised this year</p>
               <RankedBars rows={sup.bySupplier} format={(v) => `L ${v.toLocaleString()}`} />
             </div>
           )}
           {sup.byCategory.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Suppliers per category</h4>
               <p className="text-[11px] text-navy-400 mb-4">A category with one name in it has no second source</p>
               <RankedBars rows={sup.byCategory} format={(v) => `${v}`} showAverage={false} />

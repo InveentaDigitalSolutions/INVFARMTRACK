@@ -421,7 +421,7 @@ export default function SalesPage() {
                     <motion.div
                       key={s.id}
                       whileHover={{ y: -2 }}
-                      className="bg-white rounded-xl border border-sand-200 p-5 shadow-sm"
+                      className="glass-card rounded-xl p-5"
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div className="min-w-0">
@@ -938,14 +938,14 @@ export default function SalesPage() {
       {(sales.byCustomer.length > 0 || sales.byStatus.length > 0) && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {sales.byCustomer.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Open value by customer</h4>
               <p className="text-[11px] text-navy-400 mb-4">What is promised and not yet shipped</p>
               <RankedBars rows={sales.byCustomer} format={(v) => `$${v.toLocaleString()}`} />
             </div>
           )}
           {sales.byStatus.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Where the orders sit</h4>
               <p className="text-[11px] text-navy-400 mb-4">Orders at each stage of the pipeline</p>
               <RankedBars rows={sales.byStatus} format={(v) => `${v}`} showAverage={false} />

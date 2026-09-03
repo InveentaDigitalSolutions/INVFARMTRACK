@@ -188,7 +188,7 @@ export default function App() {
             />
           )}
 
-          <main className={`flex-1 overflow-hidden p-2 pl-0 relative ${darkMode ? "bg-navy-950" : "bg-sand-100"}`}>
+          <main className="app-backdrop flex-1 overflow-hidden relative">
             {isMobile && (
               // Pages reserve this corner with `pl-12 md:pl-0` on their header
               // rule; without that the button landed on top of the page icon.
@@ -203,9 +203,9 @@ export default function App() {
                 </button>
               </div>
             )}
-            <div className={`h-full overflow-auto rounded-2xl main-content ${
-              darkMode ? "bg-navy-900" : "bg-surface"
-            } ${isMobile ? "rounded-none" : ""}`}>
+            {/* Transparent, so the backdrop shows through and the cards on it
+                are glass over something rather than white over white. */}
+            <div className="h-full overflow-auto main-content bg-transparent">
               <ErrorBoundary key={currentPage}>
                 <AnimatePresence mode="wait">{renderPage()}</AnimatePresence>
               </ErrorBoundary>

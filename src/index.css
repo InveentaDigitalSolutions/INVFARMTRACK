@@ -218,6 +218,30 @@
     border-color: rgba(255, 255, 255, 0.10);
   }
 
+  /* --- The backdrop, from the site's hero -------------------------------
+     Depth on brotonverde.com comes from a blurred shadehouse photograph
+     behind frosted panels, with a deep-green caption strip
+     (rgba(11,21,16,.55)) and a lime radial glow (rgba(196,217,62,.16)) —
+     never a navy block. Without the photo, the same structure is built from
+     those two gradients over the paper: a green-black wash from the top
+     that fades to --bg, and the lime glow off one corner. It is what the
+     glass cards sit on, and the reason they read as glass. When a photo is
+     available it takes the first layer's place; nothing else changes. */
+  .app-backdrop {
+    background-color: var(--color-sand-50);
+    background-image:
+      radial-gradient(60% 45% at 18% -8%, rgba(11, 21, 16, 0.34), transparent 70%),
+      radial-gradient(45% 40% at 92% 12%, rgba(196, 217, 62, 0.18), transparent 70%),
+      linear-gradient(to bottom, rgba(238, 235, 226, 0.6) 0%, var(--color-sand-50) 55%);
+    background-repeat: no-repeat;
+  }
+  .dark .app-backdrop {
+    background-color: #0e1520;
+    background-image:
+      radial-gradient(60% 45% at 18% -8%, rgba(11, 21, 16, 0.9), transparent 70%),
+      radial-gradient(45% 40% at 92% 12%, rgba(196, 217, 62, 0.10), transparent 70%);
+  }
+
   /* --- Actions ----------------------------------------------------------
      Primary is moss, pill, white text, lifting 2px on hover. Ghost is a
      hairline that fills white. Both from §5. */

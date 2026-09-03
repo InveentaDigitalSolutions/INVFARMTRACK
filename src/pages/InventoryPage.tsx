@@ -214,7 +214,7 @@ export default function InventoryPage() {
             )}
 
             {stockKpi.ranked.length > 1 && (
-              <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+              <div className="glass-card rounded-xl p-5">
                 <h4 className="text-[13px] font-semibold text-navy-900">Where the money sits</h4>
                 <p className="text-[11px] text-navy-400 mb-4">
                   Value on hand by material category
@@ -224,7 +224,7 @@ export default function InventoryPage() {
             )}
 
             {low.length > 0 && (
-              <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+              <div className="glass-card rounded-xl p-5">
                 <h4 className="text-[13px] font-semibold text-navy-900">To reorder</h4>
                 <p className="text-[11px] text-navy-400 mb-4">
                   How far each item sits below its reorder level
@@ -235,7 +235,7 @@ export default function InventoryPage() {
                 />
               </div>
             )}
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">On hand</h4>
               <p className="text-[11px] text-navy-400 mb-4">
                 Summed from every movement recorded — materials and inputs together

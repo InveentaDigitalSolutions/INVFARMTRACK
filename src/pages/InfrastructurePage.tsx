@@ -667,7 +667,7 @@ export default function InfrastructurePage() {
             </div>
           )}
           {infra.byLevel.length > 1 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Beds by level</h4>
               <p className="text-[11px] text-navy-400 mb-4">Ground, then each cable line above it</p>
               <RankedBars rows={infra.byLevel} format={(v) => `${v}`} showAverage={false} />

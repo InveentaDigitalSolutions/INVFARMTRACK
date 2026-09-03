@@ -1008,14 +1008,14 @@ export default function AccountingPage() {
       {(acc.ageing.length > 0 || acc.byCategory.length > 0) && (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {acc.ageing.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">How old the receivable is</h4>
               <p className="text-[11px] text-navy-400 mb-4">Open balance by days past due, in lempira</p>
               <RankedBars rows={acc.ageing} format={(v) => moneyShort(v, "HNL")} showAverage={false} />
             </div>
           )}
           {acc.byCategory.length > 0 && (
-            <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm">
+            <div className="glass-card rounded-xl p-5">
               <h4 className="text-[13px] font-semibold text-navy-900">Where the money went</h4>
               <p className="text-[11px] text-navy-400 mb-4">Expense by category this year</p>
               <RankedBars rows={acc.byCategory} format={(v) => moneyShort(v, "HNL")} />

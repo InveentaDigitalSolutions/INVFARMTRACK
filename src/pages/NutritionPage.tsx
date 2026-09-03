@@ -389,7 +389,7 @@ export default function NutritionPage() {
       </motion.div>
 
       {n.elements.some((e) => e.applied || e.extracted) && (
-        <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadow-sm mb-5">
+        <div className="glass-card rounded-xl p-5 mb-5">
           <h4 className="text-[13px] font-semibold text-navy-900">Applied against extracted</h4>
           <p className="text-[11px] text-navy-400 mb-4">
             Kilograms per element across every bed with a balance recorded
