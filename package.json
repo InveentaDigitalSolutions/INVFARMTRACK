@@ -75,7 +75,8 @@
     "test:topup": "tsx scripts/test/feedTopUp.test.mts",
     "test:money": "tsx scripts/test/money.test.mts",
     "test:theme": "node scripts/test/theme.mjs",
-    "check-theme": "node scripts/test/check-theme-owner.mjs"
+    "check-theme": "node scripts/test/check-theme-owner.mjs",
+    "test:darkcontrast": "node scripts/test/darkContrast.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

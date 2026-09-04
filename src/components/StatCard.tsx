@@ -142,7 +142,7 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`stat-hero keep-dark relative overflow-hidden rounded-xl bg-[#10201A] border border-[rgba(242,239,230,0.14)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
+      <div className={`stat-hero keep-dark relative overflow-hidden rounded-xl bg-[#10201A] border border-[rgba(242,239,230,0.14)] dark:border-[rgba(196,217,62,0.38)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-[10px] text-[#C4D93E] font-medium uppercase font-mono tracking-[0.14em]">
             {label}

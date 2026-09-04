@@ -50,10 +50,10 @@ function Spark({ values, tone }: { values: number[]; tone: string }) {
 
   return (
     <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="w-full h-8" aria-hidden="true">
-      <path d={area} fill={tone} opacity={0.12} />
-      <path d={line} fill="none" stroke={tone} strokeWidth={1.5}
+      <path d={area} style={{ fill: tone }} opacity={0.12} />
+      <path d={line} fill="none" style={{ stroke: tone }} strokeWidth={1.5}
         vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={lastX} cy={lastY} r={2.5} fill={tone} vectorEffect="non-scaling-stroke" />
+      <circle cx={lastX} cy={lastY} r={2.5} style={{ fill: tone }} vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -72,11 +72,16 @@ export interface MetricTileProps {
   tone?: "default" | "good" | "warn" | "bad";
 }
 
+/**
+ * Tones live in CSS so the theme can restate them — these are read by an
+ * inline style and by SVG, neither of which a stylesheet rule can reach.
+ * Light values are in :root, dark ones under .dark, in index.css.
+ */
 const TONES = {
-  default: "#3e4a55",
-  good: "#5f6e20",
-  warn: "#9a6b16",
-  bad: "#9c4a3c",
+  default: "var(--tone-default)",
+  good: "var(--tone-good)",
+  warn: "var(--tone-warn)",
+  bad: "var(--tone-bad)",
 } as const;
 
 export default function MetricTile({
@@ -111,7 +116,7 @@ export default function MetricTile({
                 {comparison.label}
               </span>
               <span
-                className="text-[12px] font-semibold tabular-nums flex items-center gap-1"
+                className="text-[12px] font-semibold tabular-nums flex items-center gap-1 text-navy-700"
                 style={{ color: comparison.direction ? colour : undefined }}
               >
                 {comparison.direction && <Arrow className="w-3 h-3" />}
