@@ -91,11 +91,11 @@ export default function MetricTile({
   return (
     <div className="bg-white rounded-xl border border-sand-200/80 p-4 shadow-sm flex flex-col">
       <div className="flex items-start justify-between gap-2 mb-2">
-        <p className="text-[11px] text-navy-400 leading-tight">{label}</p>
+        <p className="text-[10px] uppercase font-mono tracking-[0.14em] text-lime-600 font-medium">{label}</p>
         {Icon && <Icon className="w-4 h-4 text-navy-300 shrink-0" />}
       </div>
 
-      <p className="text-[26px] font-bold text-navy-900 leading-none tabular-nums">{value}</p>
+      <p className="font-display text-[30px] text-navy-900 leading-none tabular-nums">{value}</p>
 
       {series && series.length > 1 && (
         <div className="mt-2 -mx-1">
@@ -107,7 +107,7 @@ export default function MetricTile({
         <div className="mt-2 pt-2 border-t border-sand-200/70 space-y-1">
           {comparison && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-navy-400">
+              <span className="text-[10px] uppercase font-mono tracking-[0.14em] text-lime-600">
                 {comparison.label}
               </span>
               <span
@@ -121,7 +121,7 @@ export default function MetricTile({
           )}
           {context && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-navy-400">
+              <span className="text-[10px] uppercase font-mono tracking-[0.14em] text-lime-600">
                 {context.label}
               </span>
               <span className="text-[12px] text-navy-600 tabular-nums">{context.value}</span>

@@ -173,8 +173,8 @@ export default function DashboardPage() {
           <h1 className="font-display text-[32px] text-navy-900">
             Dashboard
           </h1>
-          <p className="text-[12px] text-navy-400">
-            Production · Sales · Season 2026-S1
+          <p className="font-display display-accent text-[22px] leading-tight mt-0.5">
+            Production, sales and the season.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -361,7 +361,7 @@ export default function DashboardPage() {
           variants={item}
           className="glass-card rounded-xl p-5"
         >
-          <p className="text-[13px] font-semibold text-navy-900 mb-1">Harvest by Variety</p>
+          <p className="font-display text-[18px] text-navy-900 mb-1">Harvest by Variety</p>
           <p className="text-[11px] text-navy-400 mb-4">
             Attributed through the bed each cut came from
           </p>
@@ -403,7 +403,7 @@ export default function DashboardPage() {
           variants={item}
           className="glass-card rounded-xl p-5"
         >
-          <p className="text-[13px] font-semibold text-navy-900 mb-1">Harvest by Field</p>
+          <p className="font-display text-[18px] text-navy-900 mb-1">Harvest by Field</p>
           <p className="text-[11px] text-navy-400 mb-4">
             Attributed through the bed each cut came from
           </p>

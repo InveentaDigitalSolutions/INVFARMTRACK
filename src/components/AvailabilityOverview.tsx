@@ -107,7 +107,7 @@ export default function AvailabilityOverview() {
       </motion.div>
 
       <div className="glass-card rounded-xl p-5">
-        <h4 className="text-[13px] font-semibold text-navy-900">Supply against demand</h4>
+        <h4 className="font-display text-[18px] text-navy-900">Supply against demand</h4>
         <p className="text-[11px] text-navy-400 mb-4">
           A hatched bar rests on the pruning estimate rather than a count
         </p>
@@ -124,7 +124,7 @@ export default function AvailabilityOverview() {
 
       {shortfalls.length > 0 && (
         <div className="glass-card rounded-xl p-5">
-          <h4 className="text-[13px] font-semibold text-navy-900">Where the shortfall sits</h4>
+          <h4 className="font-display text-[18px] text-navy-900">Where the shortfall sits</h4>
           <p className="text-[11px] text-navy-400 mb-4">By variety, worst first</p>
           <RankedBars
             rows={shortfalls.map((r) => ({ name: r.name, value: Math.abs(r.value) }))}

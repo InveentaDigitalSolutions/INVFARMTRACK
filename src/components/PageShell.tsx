@@ -36,7 +36,7 @@ export default function PageShell({
             <h1 className="font-display text-[32px] text-navy-900">
               {title}
             </h1>
-            <p className="text-[12px] text-navy-400">{subtitle}</p>
+            <p className="font-display display-accent text-[22px] leading-tight mt-0.5">{subtitle}</p>
           </div>
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}

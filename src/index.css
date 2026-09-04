@@ -255,6 +255,13 @@
     border-top-color: rgba(255, 255, 255, 0.06);
   }
 
+  /* The site's card media zone — the lime glow that sits behind every
+     cut-out plant photo — on the cards that lead a page. */
+  .card-glow {
+    background-image: radial-gradient(70% 60% at 85% -10%, rgba(196, 217, 62, 0.22), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
   /* --- Actions ----------------------------------------------------------
      Primary is moss, pill, white text, lifting 2px on hover. Ghost is a
      hairline that fills white. Both from §5. */

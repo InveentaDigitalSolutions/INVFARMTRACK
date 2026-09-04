@@ -456,7 +456,7 @@ export default function AccountingPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-[14px] font-bold text-navy-900">Cash Position</h3>
+              <h3 className="font-display text-[19px] text-navy-900">Cash Position</h3>
               <Banknote className="w-4 h-4 text-navy-400" />
             </div>
             <p className="text-[28px] font-bold text-navy-900 tabular-nums">{fmt(cashOnHandUSD)}</p>
@@ -473,7 +473,7 @@ export default function AccountingPage() {
 
           <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-[14px] font-bold text-navy-900">{monthLabel} P&amp;L</h3>
+              <h3 className="font-display text-[19px] text-navy-900">{monthLabel} P&amp;L</h3>
               <TrendingUp className="w-4 h-4 text-navy-400" />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -497,7 +497,7 @@ export default function AccountingPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-            <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2">
+            <h3 className="font-display text-[19px] text-navy-900 mb-3 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-500" /> Overdue Invoices
             </h3>
             {overdueInvoices.length === 0 ? (
@@ -518,7 +518,7 @@ export default function AccountingPage() {
           </div>
 
           <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-            <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2">
+            <h3 className="font-display text-[19px] text-navy-900 mb-3 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-amber-500" /> Overdue Bills
             </h3>
             {overdueBills.length === 0 ? (
@@ -540,7 +540,7 @@ export default function AccountingPage() {
         </div>
 
         <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-          <h3 className="text-[14px] font-bold text-navy-900 mb-3">Recent Payments</h3>
+          <h3 className="font-display text-[19px] text-navy-900 mb-3">Recent Payments</h3>
           <div className="divide-y divide-sand-100">
             {recentPayments.map((p) => (
               <div key={p.id} className="flex items-center justify-between py-2.5">
@@ -821,7 +821,7 @@ export default function AccountingPage() {
               </div>
             </div>
             <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-              <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2"><Percent className="w-4 h-4 text-navy-500" /> ISV Detail</h3>
+              <h3 className="font-display text-[19px] text-navy-900 mb-3 flex items-center gap-2"><Percent className="w-4 h-4 text-navy-500" /> ISV Detail</h3>
               <table className="w-full text-[12px]">
                 <thead>
                   <tr className="text-left text-[10px] font-bold uppercase font-mono tracking-wider text-navy-500 border-b border-sand-100">
@@ -871,7 +871,7 @@ export default function AccountingPage() {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2">
+                <h3 className="font-display text-[19px] text-navy-900 mb-3 flex items-center gap-2">
                   <BarChart3 className="w-4 h-4 text-green-600" /> P&amp;L — {monthLabel}
                 </h3>
                 <div className="space-y-2 text-[12px]">
@@ -903,7 +903,7 @@ export default function AccountingPage() {
               </div>
 
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <h3 className="text-[14px] font-bold text-navy-900 mb-3 flex items-center gap-2">
+                <h3 className="font-display text-[19px] text-navy-900 mb-3 flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-blue-600" /> Cash Flow — {monthLabel}
                 </h3>
                 <div className="space-y-2 text-[12px]">
@@ -929,11 +929,11 @@ export default function AccountingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <h3 className="text-[14px] font-bold text-navy-900 mb-3">AR Aging</h3>
+                <h3 className="font-display text-[19px] text-navy-900 mb-3">AR Aging</h3>
                 <AgingStrip buckets={arAging} color="green" />
               </div>
               <div className="bg-white rounded-2xl border border-sand-200/80 shadow-sm p-5">
-                <h3 className="text-[14px] font-bold text-navy-900 mb-3">AP Aging</h3>
+                <h3 className="font-display text-[19px] text-navy-900 mb-3">AP Aging</h3>
                 <AgingStrip buckets={apAging} color="amber" />
               </div>
             </div>
@@ -1009,14 +1009,14 @@ export default function AccountingPage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {acc.ageing.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">How old the receivable is</h4>
+              <h4 className="font-display text-[18px] text-navy-900">How old the receivable is</h4>
               <p className="text-[11px] text-navy-400 mb-4">Open balance by days past due, in lempira</p>
               <RankedBars rows={acc.ageing} format={(v) => moneyShort(v, "HNL")} showAverage={false} />
             </div>
           )}
           {acc.byCategory.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Where the money went</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Where the money went</h4>
               <p className="text-[11px] text-navy-400 mb-4">Expense by category this year</p>
               <RankedBars rows={acc.byCategory} format={(v) => moneyShort(v, "HNL")} />
             </div>

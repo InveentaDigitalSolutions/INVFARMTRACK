@@ -123,7 +123,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
       {/* Header */}
       <div className="px-4 py-3 border-b border-sand-100 flex items-center justify-between">
         <div>
-          <h3 className="text-[14px] font-bold text-navy-900">Shadehouse Layout</h3>
+          <h3 className="font-display text-[19px] text-navy-900">Shadehouse Layout</h3>
           <p className="text-[11px] text-navy-400">
             {/* "None" and "not read yet" are different things to say. */}
             {loading
@@ -398,7 +398,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
               <div className="px-4 py-3 border-b border-sand-100">
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <h4 className="text-[14px] font-bold text-navy-900">
+                    <h4 className="font-display text-[19px] text-navy-900">
                       {selectedBed.bedId}
                     </h4>
                     <p className="text-[11px] text-navy-400">

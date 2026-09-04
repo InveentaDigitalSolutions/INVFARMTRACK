@@ -661,14 +661,14 @@ export default function InfrastructurePage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {infra.byField.length > 0 && (
             <div className="bg-white rounded-xl border border-sand-200/80 p-5 shadew-sm shadow-sm">
-              <h4 className="text-[13px] font-semibold text-navy-900">Beds per field</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Beds per field</h4>
               <p className="text-[11px] text-navy-400 mb-4">Ground and air together, against the average field</p>
               <RankedBars rows={infra.byField} format={(v) => `${v}`} />
             </div>
           )}
           {infra.byLevel.length > 1 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Beds by level</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Beds by level</h4>
               <p className="text-[11px] text-navy-400 mb-4">Ground, then each cable line above it</p>
               <RankedBars rows={infra.byLevel} format={(v) => `${v}`} showAverage={false} />
             </div>

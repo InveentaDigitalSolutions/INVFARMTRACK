@@ -252,14 +252,14 @@ export default function LaborPage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {summary.byWorker.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Cost per worker this week</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Cost per worker this week</h4>
               <p className="text-[11px] text-navy-400 mb-4">Against the crew average</p>
               <RankedBars rows={summary.byWorker} format={(v) => `L ${v.toLocaleString()}`} />
             </div>
           )}
           {summary.byActivity.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Where the hours went</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Where the hours went</h4>
               <p className="text-[11px] text-navy-400 mb-4">Hours by activity this week</p>
               <RankedBars rows={summary.byActivity} format={(v) => `${v} h`} showAverage={false} />
             </div>

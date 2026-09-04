@@ -939,14 +939,14 @@ export default function SalesPage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
           {sales.byCustomer.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Open value by customer</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Open value by customer</h4>
               <p className="text-[11px] text-navy-400 mb-4">What is promised and not yet shipped</p>
               <RankedBars rows={sales.byCustomer} format={(v) => `$${v.toLocaleString()}`} />
             </div>
           )}
           {sales.byStatus.length > 0 && (
             <div className="glass-card rounded-xl p-5">
-              <h4 className="text-[13px] font-semibold text-navy-900">Where the orders sit</h4>
+              <h4 className="font-display text-[18px] text-navy-900">Where the orders sit</h4>
               <p className="text-[11px] text-navy-400 mb-4">Orders at each stage of the pipeline</p>
               <RankedBars rows={sales.byStatus} format={(v) => `${v}`} showAverage={false} />
             </div>

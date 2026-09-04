@@ -390,7 +390,7 @@ export default function NutritionPage() {
 
       {n.elements.some((e) => e.applied || e.extracted) && (
         <div className="glass-card rounded-xl p-5 mb-5">
-          <h4 className="text-[13px] font-semibold text-navy-900">Applied against extracted</h4>
+          <h4 className="font-display text-[18px] text-navy-900">Applied against extracted</h4>
           <p className="text-[11px] text-navy-400 mb-4">
             Kilograms per element across every bed with a balance recorded
           </p>

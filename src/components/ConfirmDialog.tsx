@@ -50,7 +50,7 @@ export default function ConfirmDialog({
                   }`} />
                 </div>
                 <div>
-                  <h3 className="text-[14px] font-bold text-navy-900">{title}</h3>
+                  <h3 className="font-display text-[19px] text-navy-900">{title}</h3>
                   <p className="text-[13px] text-navy-500 mt-1 leading-relaxed">{message}</p>
                 </div>
               </div>
