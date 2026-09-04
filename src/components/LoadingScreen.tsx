@@ -67,15 +67,15 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.5 }}
-          className="mt-16 flex items-center gap-1.5"
+          className="mt-16 flex items-baseline gap-1.5"
         >
           <span className="text-[9px] text-navy-400 tracking-[0.14em] uppercase font-mono">Powered by</span>
           {/* Official wordmark from the Inveenta brand set — light variant, for
               dark backgrounds. This was a hand-built imitation in markup: a
               lime full stop and the word in a system font, which is neither
               the right letterforms nor the right mark. Do not re-draw it. */}
-          <img src={markDark} alt="Inveenta" className="h-[16px] w-auto opacity-90 dark:hidden" />
-          <img src={markLight} alt="" aria-hidden="true" className="hidden dark:block h-[16px] w-auto opacity-90" />
+          <img src={markDark} alt="Inveenta" className="h-[16px] w-auto opacity-90 translate-y-[1.5px] dark:hidden" />
+          <img src={markLight} alt="" aria-hidden="true" className="hidden dark:block h-[16px] w-auto opacity-90 translate-y-[1.5px]" />
         </motion.div>
       </motion.div>
     </motion.div>
