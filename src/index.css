@@ -245,7 +245,7 @@
     }
   }
   .dark .glass { background: rgba(16, 32, 26, 0.55); border-color: rgba(242, 239, 230, 0.14); }
-  .dark .glass-card { background: rgba(16, 32, 26, 0.75); border-color: rgba(242, 239, 230, 0.14); }
+  .dark .glass-card { background: rgba(16, 32, 26, 0.75); border-color: rgba(242, 239, 230, 0.14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
 
   /* --- The backdrop, from the site's hero -------------------------------
      Depth on brotonverde.com comes from a blurred shadehouse photograph

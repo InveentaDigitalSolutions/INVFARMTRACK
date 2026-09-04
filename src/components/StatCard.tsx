@@ -174,7 +174,7 @@ export default function StatCard({
   const t = toneStyles[tone];
 
   return (
-    <div className={`card-surface glass-card rounded-xl p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] hover:shadow-sm transition-shadow ${className}`}>
+    <div className={`card-surface glass-card rounded-xl p-5 flex flex-col justify-between gap-1 sm:min-h-[132px] ${className}`}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[10px] text-lime-600 font-medium uppercase font-mono tracking-[0.14em] leading-tight">
           {label}

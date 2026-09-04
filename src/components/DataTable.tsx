@@ -230,7 +230,7 @@ export default function DataTable<T extends Record<string, unknown>>({
             onClick={() => setShowFilters(!showFilters)}
             className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
               showFilters || activeFilterCount > 0
-                ? "border-lime-400 text-lime-600 bg-lime-50/50"
+                ? "border-lime-400 text-navy-400 bg-lime-50/50"
                 : "border-sand-200 text-navy-400 hover:text-navy-600 hover:bg-sand-50"
             }`}
           >
@@ -246,7 +246,7 @@ export default function DataTable<T extends Record<string, unknown>>({
               onClick={() => setShowColumnPicker((v) => !v)}
               className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
                 showColumnPicker || hidden.size > 0
-                  ? "border-lime-400 text-lime-600 bg-lime-50/50"
+                  ? "border-lime-400 text-navy-400 bg-lime-50/50"
                   : "border-sand-200 text-navy-400 hover:text-navy-600 hover:bg-sand-50"
               }`}
               title="Choose columns"
@@ -505,7 +505,7 @@ export default function DataTable<T extends Record<string, unknown>>({
               <p className="text-[13px]">No results match the active filters</p>
               <button
                 onClick={clearFilters}
-                className="mt-3 text-[13px] text-lime-600 font-semibold hover:text-lime-700 cursor-pointer"
+                className="mt-3 text-[13px] text-navy-400 font-semibold hover:text-lime-700 cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -520,7 +520,7 @@ export default function DataTable<T extends Record<string, unknown>>({
           {!search && onAdd && (
             <button
               onClick={onAdd}
-              className="mt-3 text-[13px] text-lime-600 font-semibold hover:text-lime-700 cursor-pointer"
+              className="mt-3 text-[13px] text-navy-400 font-semibold hover:text-lime-700 cursor-pointer"
             >
               + {addLabel}
             </button>
@@ -528,7 +528,7 @@ export default function DataTable<T extends Record<string, unknown>>({
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="mt-3 text-[13px] text-lime-600 font-semibold hover:text-lime-700 cursor-pointer"
+              className="mt-3 text-[13px] text-navy-400 font-semibold hover:text-lime-700 cursor-pointer"
             >
               Clear search
             </button>
