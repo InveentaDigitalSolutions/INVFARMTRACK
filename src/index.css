@@ -230,8 +230,26 @@
   }
   /* Cards read white on the site; glass at .72 over Paper came out warm-grey.
      The frosted quality stays, the colour does not. */
+  /* The site's --glass-2: rgba(255,255,255,.72). Nearly every panel on it is
+     this — .why__card, .sell__card, .flight, .form, the nav — a translucent
+     white over Paper that resolves to a soft off-white. Solid #FFFFFF is
+     reserved there for one surface, the availability sheet, which is the
+     `raised` tier here. Generalising from that one exception is what made
+     the app read as a field of white cards. */
+  .card-sheet {
+    background: #ffffff;
+    border: 1px solid rgba(21, 31, 45, 0.10);
+    box-shadow: 0 50px 90px -40px rgba(21, 31, 45, 0.45);
+  }
+  .dark .card-sheet {
+    background: #10201a;
+    border-color: rgba(242, 239, 230, 0.14);
+    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.8);
+  }
+
   .glass-card {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 30px 60px -30px rgba(21, 31, 45, 0.35);
     backdrop-filter: blur(18px) saturate(1.2);
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid var(--color-glass-line);
