@@ -119,7 +119,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
   };
 
   return (
-    <div className={`bg-white rounded-xl border border-sand-200/80 shadow-sm overflow-hidden ${className}`}>
+    <div className={`card-surface glass-card rounded-xl overflow-hidden h-full flex flex-col ${className}`}>
       {/* Header */}
       <div className="px-4 py-3 border-b border-sand-100 flex items-center justify-between">
         <div>
@@ -365,7 +365,7 @@ export default function ShadehouseView({ className = "", onBedClick }: Shadehous
       </div>
 
       {/* Legend + Stats */}
-      <div className="px-4 py-3 border-t border-sand-100 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div className="mt-auto px-4 py-3 border-t border-sand-100 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex flex-wrap gap-x-3 gap-y-1.5">
           {Object.entries(stateColors).map(([key, val]) => (
             <button

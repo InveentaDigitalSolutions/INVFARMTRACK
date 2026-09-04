@@ -202,7 +202,7 @@ export default function DashboardPage() {
               }}
               aria-expanded={fxOpen}
               aria-label="Exchange rate history"
-              className="btn-ghost flex items-center gap-2.5 px-3.5 py-2 bg-white/60
+              className="btn-ghost flex items-center gap-2.5 px-3.5 py-2 bg-white/60 dark:bg-[rgba(16,32,26,0.6)] dark:border-[rgba(242,239,230,0.18)]
                 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
             >
               <DollarSign className="w-4 h-4 text-green-600 shrink-0" />
@@ -422,7 +422,7 @@ export default function DashboardPage() {
       {/* Second row: map + side panels */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-5 mb-5">
         {/* Shadehouse Layout */}
-        <motion.div variants={item} className="xl:col-span-3">
+        <motion.div variants={item} className="xl:col-span-3 h-full">
           <ShadehouseView />
         </motion.div>
 

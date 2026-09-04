@@ -89,7 +89,7 @@ export default function Sidebar({
     <motion.aside
       animate={{ width: open ? 240 : 72 }}
       transition={{ duration: 0.2, ease: "easeInOut" }}
-      className="glass relative flex flex-col dark:bg-navy-900 h-screen shrink-0 border-r border-sand-200 dark:border-navy-800/50"
+      className="glass relative flex flex-col h-screen shrink-0 border-r border-sand-200 dark:border-[rgba(242,239,230,0.12)]"
     >
       {/*
         The identity is a wordmark. No leaf, no tile, no symbol — the brand
@@ -177,7 +177,7 @@ export default function Sidebar({
       <div className="px-3 pb-3 space-y-2">
         {open && <WeatherWidget compact className="w-full" />}
 
-        <div className={`flex items-center gap-3 ${open ? "rounded-xl bg-sand-100 dark:bg-navy-800/50 px-3 py-2.5" : "justify-center py-1"}`}>
+        <div className={`flex items-center gap-3 ${open ? "rounded-xl bg-sand-100 dark:bg-[#10201A] px-3 py-2.5" : "justify-center py-1"}`}>
           {/* The photo when the user has one on their Dataverse record;
               their initials when they do not, which is the usual case since
               the photo most people know lives in Entra; and the generic icon

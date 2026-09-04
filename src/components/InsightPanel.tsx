@@ -91,7 +91,7 @@ export default function InsightPanel({
 
   return (
     <div
-      className={`card-surface card-glow insight-panel relative overflow-hidden rounded-xl bg-white border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] p-6 flex flex-col ${className}`}
+      className={`card-surface insight-panel relative overflow-hidden rounded-xl bg-white border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] p-6 flex flex-col ${className}`}
     >
       <span className="inline-flex items-center gap-1.5 self-start">
         <Lightbulb className="w-3 h-3 text-green-600" />
