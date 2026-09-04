@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import markDark from "../assets/brand/mark-dark.svg";
+import markLight from "../assets/brand/mark-light.svg";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -8,13 +9,15 @@ interface LoadingScreenProps {
 export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sand-50"
+      className="splash fixed inset-0 z-[100] flex flex-col items-center justify-center bg-surface"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
     >
       {/* Background pattern */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+      {/* White dots read on Shade and vanish on Paper, so the grid takes the
+          ink colour and a lower opacity in light mode. */}
+      <div className="absolute inset-0 opacity-[0.05] dark:opacity-[0.04]" style={{
+        backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
         backgroundSize: "32px 32px",
       }} />
 
@@ -48,7 +51,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ delay: 1, duration: 0.3 }}
           className="mt-10 w-48"
         >
-          <div className="h-[2px] rounded-full bg-sand-200 overflow-hidden">
+          <div className="h-[2px] rounded-full bg-sand-200 dark:bg-[rgba(242,239,230,0.16)] overflow-hidden">
             <motion.div
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
@@ -71,7 +74,8 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               dark backgrounds. This was a hand-built imitation in markup: a
               lime full stop and the word in a system font, which is neither
               the right letterforms nor the right mark. Do not re-draw it. */}
-          <img src={markDark} alt="Inveenta" className="h-[16px] w-auto opacity-90" />
+          <img src={markDark} alt="Inveenta" className="h-[16px] w-auto opacity-90 dark:hidden" />
+          <img src={markLight} alt="" aria-hidden="true" className="hidden dark:block h-[16px] w-auto opacity-90" />
         </motion.div>
       </motion.div>
     </motion.div>

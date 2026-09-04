@@ -529,7 +529,7 @@
 
 /* Dark mode modals (FormModal + ConfirmDialog) */
 .dark .fixed form,
-.dark .fixed > div:not(.backdrop-blur-sm) > div {
+.dark .fixed:not(.splash) > div:not(.backdrop-blur-sm) > div {
   background-color: #10201a !important;
   border-color: #1a3128 !important;
 }
