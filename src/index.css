@@ -44,6 +44,20 @@
   --color-border: rgba(242, 239, 230, 0.12);
 }
 
+/* …and inside the light section they are the light values again. Variables
+   cascade, so this is the one place the band has to restate them. */
+.dark .page-band {
+  --color-navy-950: #0e1520;
+  --color-navy-900: #151f2d;
+  --color-navy-800: #1b2838;
+  --color-navy-700: #1f2f42;
+  --color-navy-600: #2c3e55;
+  --color-surface: #f5f3ec;
+  --color-surface-alt: #eeebe2;
+  --color-surface-card: #ffffff;
+  --color-border: rgba(21, 31, 45, 0.10);
+}
+
 @theme {
   /* Broton Verde — Brand Palette */
   --color-navy-50: #f2efe6;
@@ -329,7 +343,7 @@
  *
  * Anything that must stay light regardless carries .keep-light.
  */
-.dark .card-surface {
+.dark .card-surface:not(.page-band *) {
   background-color: #10201a !important;
   border-color: #1a3128 !important;
 }
@@ -349,7 +363,7 @@
 .dark .ring-sand-200\/60:not(.page-band *) { --tw-ring-color: rgba(26,49,40,0.6); }
 
 /* Dark mode on main content area */
-.dark .main-content {
+.dark .main-content:not(.page-band *) {
   background-color: #0a1410 !important;
 }
 .dark .main-content .text-navy-900:not(.page-band *) { color: #f2efe6; }
@@ -380,7 +394,7 @@
 }
 
 /* Dark mode stat card icon containers */
-.dark .stat-icon-wrap {
+.dark .stat-icon-wrap:not(.page-band *) {
   background-color: rgba(0, 0, 0, 0.25) !important;
 }
 .dark .stat-icon-wrap[data-color="green"]:not(.page-band *) {
@@ -420,7 +434,7 @@
 }
 
 /* Dark mode badges */
-.dark .badge-green {
+.dark .badge-green:not(.page-band *) {
   background-color: rgba(22, 101, 52, 0.35) !important;
   color: #4ade80 !important;
   --tw-ring-color: rgba(34, 197, 94, 0.3) !important;
@@ -472,7 +486,7 @@
 .dark .bg-lime-50:not(.page-band *) { background-color: rgba(63, 98, 18, 0.3) !important; }
 
 /* Dark mode shipment icons */
-.dark .shipment-icon {
+.dark .shipment-icon:not(.page-band *) {
   background-color: rgba(30, 58, 138, 0.3) !important;
 }
 .dark .shipment-icon .shipment-icon-svg:not(.page-band *) {
@@ -483,7 +497,7 @@
 .dark .hover\:bg-white:hover { background-color: #14261f !important; }
 
 /* Dark mode alert labels */
-.dark .alert-info {
+.dark .alert-info:not(.page-band *) {
   background-color: rgba(30, 58, 138, 0.3) !important;
   color: #93bbfd !important;
   --tw-ring-color: rgba(59, 130, 246, 0.3) !important;
@@ -495,7 +509,7 @@
 }
 
 /* Dark mode data table */
-.dark table thead tr {
+.dark table thead tr:not(.page-band *) {
   background-color: rgba(21, 31, 45, 0.8) !important;
   border-color: #1a3128 !important;
 }
@@ -515,7 +529,7 @@
 
 /* Dark mode modals (FormModal + ConfirmDialog) */
 .dark .fixed form,
-.dark .fixed > div:not(.backdrop-blur-sm) > div {
+.dark .fixed > div:not(.backdrop-blur-sm) > div:not(.page-band *) {
   background-color: #10201a !important;
   border-color: #1a3128 !important;
 }
@@ -551,13 +565,13 @@
 }
 /* Toggle/multiselect unselected buttons in modal */
 .dark .fixed form button.bg-white,
-.dark .fixed form button[class*="bg-white"] {
+.dark .fixed form button[class*="bg-white"]:not(.page-band *) {
   background-color: #14261f !important;
   border-color: #1a3128 !important;
   color: #b7b4aa !important;
 }
 /* Confirm dialog icon backgrounds */
-.dark .fixed .bg-red-50 {
+.dark .fixed .bg-red-50:not(.page-band *) {
   background-color: rgba(127, 29, 29, 0.3) !important;
 }
 .dark .fixed .bg-amber-50:not(.page-band *) {
@@ -620,9 +634,7 @@
 /* ── Hero stat card ────────────────────────────────────────────────────────
    The hero is already dark in light mode, so the generic .card-surface dark
    overrides must not repaint its text. */
-.dark .stat-hero { background-color: #10201a; }
 .stat-hero .text-white,
-.dark .stat-hero .text-white { color: #ffffff; }
 
 /*
  * The sidebar's own scrollbar.
@@ -663,7 +675,7 @@
 }
 /* On a dark ground navy is the ground, so the accent carries selection. */
 .dark .chip-selected,
-.dark .card-surface .chip-selected {
+.dark .card-surface .chip-selected:not(.page-band *) {
   background-color: #c4d93e;
   border-color: #c4d93e;
   color: #0a1410;
@@ -782,7 +794,6 @@
 .dark .page-band .bg-sand-200:not(.keep-light) { background-color: #dfded9; }
 .dark .page-band .border-sand-200, .dark .page-band .border-sand-200\/80, .dark .page-band .border-sand-200\/60:not(.keep-light) { border-color: #dfded9; }
 .dark .page-band .border-sand-100:not(.keep-light), .dark .page-band .border-sand-100\/80 { border-color: #eeebe2; }
-.dark .page-band .stat-hero { background-color: #ffffff; }
 .dark .page-band .bar-fill { background-color: #3d8b40; }
 .dark .page-band .bar-accent { background-color: #2f6b3c; }
 .dark .page-band .text-lime-600 { color: #7f9228; }

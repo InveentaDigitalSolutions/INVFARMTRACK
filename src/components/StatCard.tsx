@@ -142,27 +142,27 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`card-surface stat-hero relative overflow-hidden rounded-xl bg-white border border-sand-200 shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
+      <div className={`stat-hero keep-dark relative overflow-hidden rounded-xl bg-[#10201A] border border-[rgba(242,239,230,0.14)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] text-lime-600 font-medium uppercase font-mono tracking-[0.14em]">
+          <p className="text-[10px] text-[#C4D93E] font-medium uppercase font-mono tracking-[0.14em]">
             {label}
           </p>
-          <Icon className="w-4 h-4 text-green-600 dark:text-lime-400 shrink-0" strokeWidth={1.75} />
+          <Icon className="w-4 h-4 text-[#C4D93E] shrink-0" strokeWidth={1.75} />
         </div>
 
         <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1 mt-2">
-          <p className="font-display text-[40px] leading-none text-navy-900 tabular-nums shrink-0">
+          <p className="font-display text-[40px] leading-none text-[#F2EFE6] tabular-nums shrink-0">
             {value}
           </p>
-          {resolved && <DeltaPill delta={resolved} />}
+          {resolved && <DeltaPill delta={resolved} onDark />}
         </div>
 
-        {spark && <Spark values={spark} stroke="#3d8b40" fill="#3d8b40" />}
+        {spark && <Spark values={spark} stroke="#c4d93e" fill="#c4d93e" />}
 
         <div className="flex items-center gap-2 mt-2 min-w-0">
-          {context && <p className="text-[11px] text-navy-500 truncate">{context}</p>}
+          {context && <p className="text-[11px] text-[rgba(242,239,230,0.74)] truncate">{context}</p>}
           {chip && (
-            <span className="ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-lime-100 text-green-700">
+            <span className="ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[rgba(196,217,62,0.14)] text-[#C4D93E]">
               {chip}
             </span>
           )}
