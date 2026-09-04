@@ -137,6 +137,7 @@ export default function Sidebar({
                   <button
                     key={item.id}
                     onClick={() => onNavigate(item.id)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`
                       relative flex items-center transition-all duration-200 cursor-pointer group
                       ${open ? "gap-3 w-full px-3 py-2.5 rounded-xl" : "justify-center w-10 h-10 mx-auto rounded-[12px]"}
@@ -156,7 +157,7 @@ export default function Sidebar({
                     )}
                     <Icon
                       className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-                        isActive ? "text-green-600 dark:text-lime-400" : "text-navy-400 dark:text-navy-200 group-hover:text-navy-900 dark:group-hover:text-white"
+                        isActive ? "text-green-600 dark:text-lime-400" : "text-navy-400 dark:text-lime-400/75 group-hover:text-navy-900 dark:group-hover:text-lime-300"
                       }`}
                     />
                     {open && (

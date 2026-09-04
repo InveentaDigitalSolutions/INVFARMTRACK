@@ -89,7 +89,7 @@
   --color-blue-600: #2563eb;
 
   /* Semantic tokens — Light mode defaults */
-  --color-primary: var(--color-navy-800);
+  --color-primary: var(--color-navy-900);   /* #151f2d — "Broton" in the light wordmark */
   --color-accent: var(--color-lime-400);
   --color-surface: var(--color-sand-50);
   --color-surface-alt: var(--color-sand-100);
@@ -266,17 +266,18 @@
      Primary is moss, pill, white text, lifting 2px on hover. Ghost is a
      hairline that fills white. Both from §5. */
   .btn-primary {
-    background: var(--color-moss);
+    background: var(--color-primary);
     color: #ffffff;
     border-radius: 999px;
     padding: 14px 22px;
     font-weight: 500;
-    box-shadow: 0 10px 24px -12px rgba(47, 107, 60, 0.55);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 10px 24px -12px rgba(21, 31, 45, 0.5);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
   .btn-primary:hover {
+    background: var(--color-navy-800);
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px -14px rgba(47, 107, 60, 0.6);
+    box-shadow: 0 16px 30px -14px rgba(21, 31, 45, 0.55);
   }
   .btn-ghost {
     border: 1px solid var(--color-line-2);
@@ -740,3 +741,25 @@
 .dark .text-amber-700:not(.keep-light) { color: #e3b357; }
 .dark .text-lime-700:not(.keep-light) { color: #b9cf46; }
 .dark .text-green-600:not(.keep-light) { color: #6fc27a; }
+
+/* Dark mode, in the neon of "Verde" — Santiago's ask. Icons on tiles and
+   in the chrome, the green mono kickers, and the italic display phrase all
+   take lime-300, which is the wordmark's lime lifted one step for the
+   dark ground. Specificity matters here: the blanket .dark text remaps
+   below were beating the accent rule and printing the italic line grey. */
+.dark .stat-icon,
+.dark .stat-icon-wrap .stat-icon,
+.dark .tile-icon { color: #c8e35a; }
+.dark .stat-icon-wrap { background: rgba(200, 227, 90, 0.10); --tw-ring-color: rgba(200, 227, 90, 0.18); }
+.dark .text-lime-600 { color: #c8e35a; }
+.dark .font-display.display-accent,
+.dark .display-accent,
+.dark .font-display em { color: #c8e35a; font-style: italic; }
+
+/* The blanket .dark .text-navy-*:not(.keep-light) remaps above tie these on
+   specificity, so the same :not() is used here and the rules sit last. */
+.dark .sidebar-nav svg:not(.keep-light) { color: #c8e35a; opacity: 0.72; }
+.dark .sidebar-nav [aria-current="page"] svg:not(.keep-light),
+.dark .sidebar-nav .bg-lime-400\/10 svg:not(.keep-light) { opacity: 1; }
+.dark .tile-icon:not(.keep-light),
+.dark .stat-icon:not(.keep-light) { color: #c8e35a; }

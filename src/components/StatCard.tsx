@@ -147,7 +147,7 @@ export default function StatCard({
           <p className="text-[10px] text-lime-600 font-medium uppercase font-mono tracking-[0.14em]">
             {label}
           </p>
-          <Icon className="w-4 h-4 text-green-600 shrink-0" strokeWidth={1.75} />
+          <Icon className="w-4 h-4 text-green-600 dark:text-lime-400 shrink-0" strokeWidth={1.75} />
         </div>
 
         <div className="flex items-baseline flex-wrap gap-x-2.5 gap-y-1 mt-2">

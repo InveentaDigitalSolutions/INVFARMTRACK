@@ -92,7 +92,7 @@ export default function MetricTile({
     <div className="bg-white rounded-xl border border-sand-200/80 p-4 shadow-sm flex flex-col">
       <div className="flex items-start justify-between gap-2 mb-2">
         <p className="text-[10px] uppercase font-mono tracking-[0.14em] text-lime-600 font-medium">{label}</p>
-        {Icon && <Icon className="w-4 h-4 text-navy-300 shrink-0" />}
+        {Icon && <Icon className="tile-icon w-4 h-4 text-navy-300 dark:text-lime-400 shrink-0" />}
       </div>
 
       <p className="font-display text-[30px] text-navy-900 leading-none tabular-nums">{value}</p>
