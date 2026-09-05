@@ -700,7 +700,7 @@ export default function AccountingPage() {
                       <Building2 className="w-5 h-5 text-navy-400" />
                       <Badge variant={a.active ? "green" : "gray"}>{a.active ? "Active" : "Closed"}</Badge>
                     </div>
-                    <p className="text-[13px] font-semibold text-navy-900">{a.name}</p>
+                    <p className="font-display text-[18px] text-navy-900">{a.name}</p>
                     <p className="text-[11px] text-navy-400 font-mono">{a.bank} · {a.accountNumber}</p>
                     <div className="mt-3 pt-3 border-t border-sand-100">
                       <p className="text-[10px] uppercase font-mono tracking-wider text-navy-400 font-bold">Balance</p>

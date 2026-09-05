@@ -54,7 +54,7 @@ export default function BedWaffle({
     <div className={`card-surface bg-white rounded-xl border border-sand-200/80 p-5 ${className}`}>
       <div className="flex items-start justify-between gap-3 mb-1">
         <div>
-          <h3 className="text-[15px] font-bold text-navy-900">Bed Occupancy</h3>
+          <h3 className="font-display text-[18px] text-navy-900">Bed Occupancy</h3>
           <p className="text-[11px] text-navy-400">Each dot is one bed · grouped by state</p>
         </div>
       </div>

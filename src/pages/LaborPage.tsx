@@ -145,7 +145,7 @@ export default function LaborPage() {
           <div className="space-y-4">
             <div className="bg-white rounded-xl border border-sand-200/80 shadow-sm overflow-hidden">
               <div className="px-4 py-3 border-b border-sand-100">
-                <p className="text-[13px] font-semibold text-navy-900">Worker Performance Ranking</p>
+                <p className="font-display text-[18px] text-navy-900">Worker Performance Ranking</p>
                 <p className="text-[11px] text-navy-400">Based on current timesheet data</p>
               </div>
               <div className="divide-y divide-sand-100/80">

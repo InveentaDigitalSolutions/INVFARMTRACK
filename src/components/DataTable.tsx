@@ -361,7 +361,7 @@ export default function DataTable<T extends Record<string, unknown>>({
         <div className="overflow-x-auto">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="border-b border-sand-100 bg-sand-50/50">
+              <tr className="border-b border-sand-200 bg-sand-100">
                 {visibleColumns.map((col) => {
                   const canSort = col.sortable !== false;
                   const active = sort?.key === col.key;
@@ -393,7 +393,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                   );
                 })}
                 {(onEdit || onDelete) && (
-                  <th className="sticky right-0 z-20 px-4 py-2.5 text-right text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.08em] w-20 bg-sand-50 border-l border-sand-200/70">
+                  <th className="sticky right-0 z-20 px-4 py-2.5 text-right text-[10px] font-semibold text-navy-400 uppercase font-mono tracking-[0.08em] w-20 bg-sand-100 border-l border-sand-200/70">
                     Actions
                   </th>
                 )}
@@ -440,7 +440,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                     </th>
                   ))}
                   {(onEdit || onDelete) && (
-                    <th className="sticky right-0 z-20 px-4 py-2 bg-sand-50 border-l border-sand-200/70" />
+                    <th className="sticky right-0 z-20 px-4 py-2 bg-white border-l border-sand-200/70" />
                   )}
                 </tr>
               )}

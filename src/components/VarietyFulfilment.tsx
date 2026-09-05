@@ -70,7 +70,7 @@ export default function VarietyFulfilment() {
 
   return (
     <div className="glass-card rounded-xl p-5">
-      <p className="text-[13px] font-semibold text-navy-900">Client fulfilment by variety</p>
+      <p className="font-display text-[18px] text-navy-900">Client fulfilment by variety</p>
       <p className="text-[11px] text-navy-400 mb-4">
         Supply against demand per variety · a hollow bar rests on the pruning forecast, not a count
       </p>

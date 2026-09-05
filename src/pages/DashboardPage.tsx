@@ -335,7 +335,7 @@ export default function DashboardPage() {
         >
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[13px] font-semibold text-navy-900">Harvest</p>
+              <p className="font-display text-[18px] text-navy-900">Harvest</p>
               <p className="text-[11px] text-navy-400">Stems cut, last six months</p>
             </div>
             <div className="text-right">
@@ -435,7 +435,7 @@ export default function DashboardPage() {
           {/* Shipments */}
           <motion.div variants={item} className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[13px] font-semibold text-navy-900">Active Shipments</p>
+              <p className="font-display text-[18px] text-navy-900">Active Shipments</p>
               <Plane className="w-4 h-4 text-navy-300" />
             </div>
             <div className="space-y-2">
@@ -465,7 +465,7 @@ export default function DashboardPage() {
           {/* Tasks */}
           <motion.div variants={item} className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[13px] font-semibold text-navy-900">Next due</p>
+              <p className="font-display text-[18px] text-navy-900">Next due</p>
               <CalendarDays className="w-4 h-4 text-navy-300" />
             </div>
             <div className="space-y-1.5">
@@ -499,7 +499,7 @@ export default function DashboardPage() {
         <motion.div variants={item} className="glass-card rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[13px] font-semibold text-navy-900">Worker Performance</p>
+              <p className="font-display text-[18px] text-navy-900">Worker Performance</p>
               <p className="text-[11px] text-navy-400">Boxes packed this season</p>
             </div>
             <Users className="w-4 h-4 text-navy-300" />
@@ -537,7 +537,7 @@ export default function DashboardPage() {
         <motion.div variants={item} className="glass-card rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[13px] font-semibold text-navy-900">Season Overview</p>
+              <p className="font-display text-[18px] text-navy-900">Season Overview</p>
               <p className="text-[11px] text-navy-400">2026-S1 performance</p>
             </div>
             <TrendingUp className="w-4 h-4 text-navy-300" />

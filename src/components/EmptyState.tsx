@@ -39,7 +39,7 @@ export default function EmptyState({
     <div className={`flex items-center gap-3.5 px-4 py-3.5 ${className}`}>
       <div
         className="empty-mark flex items-center justify-center w-8 h-8 rounded-[9px] shrink-0
-                   bg-lime-100 text-green-700"
+                   bg-green-600 text-white dark:bg-lime-400/12 dark:text-lime-400"
         aria-hidden="true"
       >
         <Icon className="w-[17px] h-[17px]" strokeWidth={1.9} />

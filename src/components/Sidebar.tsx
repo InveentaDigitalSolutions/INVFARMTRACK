@@ -143,7 +143,7 @@ export default function Sidebar({
                       ${open ? "gap-3 w-full px-3 py-2.5 rounded-xl" : "justify-center w-10 h-10 mx-auto rounded-[12px]"}
                       ${
                         isActive
-                          ? "bg-lime-100 dark:bg-lime-400/10 text-navy-900 dark:text-lime-400"
+                          ? "bg-green-600 dark:bg-lime-400/10 text-white dark:text-lime-400"
                           : "text-navy-500 dark:text-navy-100 hover:text-navy-900 dark:hover:text-white hover:bg-sand-100 dark:hover:bg-navy-800/50"
                       }
                     `}
@@ -157,7 +157,7 @@ export default function Sidebar({
                     )}
                     <Icon
                       className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-                        isActive ? "text-green-600 dark:text-lime-400" : "text-navy-400 dark:text-lime-400/75 group-hover:text-navy-900 dark:group-hover:text-lime-300"
+                        isActive ? "text-white dark:text-lime-400" : "text-navy-400 dark:text-lime-400/75 group-hover:text-navy-900 dark:group-hover:text-lime-300"
                       }`}
                     />
                     {open && (
