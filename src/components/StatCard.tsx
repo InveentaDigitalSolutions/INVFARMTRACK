@@ -142,7 +142,7 @@ export default function StatCard({
 
   if (variant === "hero") {
     return (
-      <div className={`stat-hero keep-dark relative overflow-hidden rounded-xl bg-[#10201A] border border-[rgba(242,239,230,0.14)] dark:border-[rgba(196,217,62,0.38)] shadow-[0_14px_28px_-20px_rgba(21,31,45,0.28)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
+      <div className={`stat-hero keep-dark relative overflow-hidden rounded-xl bg-[#10201A] border border-[rgba(242,239,230,0.14)] dark:border-[rgba(196,217,62,0.38)] shadow-[0_6px_14px_-10px_rgba(21,31,45,0.16)] p-4 flex flex-col justify-between gap-1 sm:min-h-[128px] ${className}`}>
         <div className="flex items-start justify-between gap-3">
           <p className="text-[10px] text-[#C4D93E] font-medium uppercase font-mono tracking-[0.14em]">
             {label}
@@ -174,8 +174,8 @@ export default function StatCard({
   const t = toneStyles[tone];
 
   return (
-    <div className={`card-surface glass-card rounded-xl overflow-hidden flex flex-col sm:min-h-[132px] ${className}`}>
-      <div className="card-zone flex items-start justify-between gap-3 px-5 py-3">
+    <div className={`card-surface glass-card rounded-xl p-5 flex flex-col justify-between gap-1 sm:min-h-[132px] ${className}`}>
+      <div className="flex items-start justify-between gap-3">
         <p className="text-[10px] text-lime-600 font-medium uppercase font-mono tracking-[0.14em] leading-tight">
           {label}
         </p>
@@ -187,7 +187,7 @@ export default function StatCard({
         </div>
       </div>
 
-      <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 px-5 pt-3.5">
+      <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 mt-2">
         <p className="text-[26px] leading-none font-bold text-navy-900 tracking-[-0.025em] tabular-nums shrink-0">{value}</p>
         {resolved && <DeltaPill delta={resolved} />}
       </div>
@@ -195,12 +195,12 @@ export default function StatCard({
       {/* Muted on purpose: on a standard tile the figure is the point and
           the trend is only context. Lime stays reserved for the hero. */}
       {spark && (
-        <span className="block px-5 text-navy-300">
+        <span className="block text-navy-300">
           <Spark values={spark} stroke="currentColor" />
         </span>
       )}
 
-      <div className="flex items-center gap-2 px-5 pb-4 pt-2 mt-auto min-w-0">
+      <div className="flex items-center gap-2 mt-2 min-w-0">
         <p className="text-[11px] text-navy-400 truncate">{context ?? " "}</p>
         {chip && (
           <span className={`ml-auto shrink-0 text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full ${chipStyles[tone]}`}>

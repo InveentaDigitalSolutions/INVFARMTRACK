@@ -614,7 +614,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
 
         {/* Live conditions — provenance stated, like the irrigation feed. */}
         {showWeather && (
-          <div className="glass absolute left-4 top-4 px-3 py-2 rounded-[22px] shadow-[0_14px_28px_-20px_rgba(21,31,45,0.18)]">
+          <div className="glass absolute left-4 top-4 px-3 py-2 rounded-[22px] shadow-[0_6px_14px_-10px_rgba(21,31,45,0.10)]">
             {weatherLoading && !weather ? (
               <p className="text-[11px] text-navy-400">Loading weather…</p>
             ) : weather ? (
@@ -676,7 +676,7 @@ export default function ShadehouseView3D({ className = "" }: { className?: strin
 
         {/* Degraded-feed notice — the one thing that must never be silent. */}
         {showIrrigation && degraded.length > 0 && (
-          <div className="glass absolute right-4 top-4 px-3 py-2 rounded-[22px] shadow-[0_14px_28px_-20px_rgba(21,31,45,0.18)]">
+          <div className="glass absolute right-4 top-4 px-3 py-2 rounded-[22px] shadow-[0_6px_14px_-10px_rgba(21,31,45,0.10)]">
             <p className="text-[11px] font-semibold text-navy-800">
               {degraded.length} {degraded.length === 1 ? "zone" : "zones"} not reporting
             </p>

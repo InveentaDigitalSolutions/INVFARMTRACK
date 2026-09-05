@@ -239,7 +239,7 @@ export default function DashboardPage() {
             {fxOpen && (
               <div
                 className="absolute right-0 top-full mt-2 z-30 rounded-[22px] bg-white border border-sand-200
-                  shadow-[0_22px_44px_-28px_rgba(21,31,45,0.24)]"
+                  shadow-[0_10px_22px_-14px_rgba(21,31,45,0.14)]"
               >
                 <RateHistoryChart rows={fxRows} onClose={closeFx} />
               </div>
