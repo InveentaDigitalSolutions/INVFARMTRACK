@@ -183,7 +183,7 @@ export default function InventoryPage() {
           <div className="space-y-4">
             {levels.length > 0 && (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <StatCard
+                <StatCard variant="hero"
                   label="Stock on hand"
                   value={lempira(stockKpi.value)}
                   icon={Wallet}
@@ -197,7 +197,7 @@ export default function InventoryPage() {
                   icon={PackageSearch}
                   context={`${stockKpi.valued} carry a value`}
                 />
-                <StatCard
+                <StatCard variant="hero"
                   label="Below reorder"
                   value={`${low.length}`}
                   icon={TriangleAlert}

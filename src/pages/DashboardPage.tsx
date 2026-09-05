@@ -284,7 +284,7 @@ export default function DashboardPage() {
           icon={Boxes}
           context={m.counted.value === undefined ? "not counted yet" : "cuttings"}
         />
-        <StatCard
+        <StatCard variant="hero"
           label="Active plantings"
           value={m.activePlantings.value === undefined ? "—" : m.activePlantings.value}
           icon={Sprout}
@@ -303,7 +303,7 @@ export default function DashboardPage() {
               : m.openTasks.count > 0 ? "none overdue" : undefined
           }
         />
-        <StatCard
+        <StatCard variant="hero"
           label="Receivable"
           value={m.receivable.value === undefined ? "—" : `$${m.receivable.value.toLocaleString()}`}
           icon={DollarSign}

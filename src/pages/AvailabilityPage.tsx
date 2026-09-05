@@ -293,7 +293,7 @@ export default function AvailabilityPage() {
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard variant="hero" label="Projected This Week" value={totalProjected.toLocaleString()} icon={TrendingUp} />
         <StatCard label="Confirmed" value={totalConfirmed.toLocaleString()} icon={CheckCircle} />
-        <StatCard tone="warning" label="Surplus" value={totalSurplus.toLocaleString()} icon={BarChart3} />
+        <StatCard variant="hero" tone="warning" label="Surplus" value={totalSurplus.toLocaleString()} icon={BarChart3} />
         <StatCard tone="critical" label="Shortfall" value={totalShortfall.toLocaleString()} icon={AlertTriangle} />
       </motion.div>
 
