@@ -314,14 +314,14 @@
   /* The site's section--alt: a warm band that white and glass cards sit on.
      Rounded at the top so it reads as a sheet laid over the backdrop rather
      than a hard cut. */
+  /* No band. A page is one ground with cards on it — Paper in light, Shade in
+     dark — which is what the site does too: its ground and its cards are two
+     tones, not three. This carried an Ivory fill, so the header sat on Paper
+     and the body on Ivory, and there was no reason for the seam. */
   .page-band {
-    background: var(--color-sand-100);
-    border-top: 1px solid var(--color-line);
-    border-radius: 22px 22px 0 0;
-  }
-  .dark .page-band {
-    background: #0e1b15;                                /* Shade 3 */
-    border-top-color: rgba(242, 239, 230, 0.12);
+    background: transparent;
+    border-top: none;
+    border-radius: 0;
   }
 
   /* The site's card media zone — the lime glow that sits behind every
