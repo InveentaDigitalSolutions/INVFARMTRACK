@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu } from "lucide-react";
+import heroPhoto from "./assets/photo/hero.jpg";
 import Sidebar from "./components/Sidebar";
 import { useFeedTopUp } from "./hooks/useFeedTopUp";
 import LoadingScreen from "./components/LoadingScreen";
@@ -188,7 +189,10 @@ export default function App() {
             />
           )}
 
-          <main className="app-backdrop flex-1 overflow-hidden relative">
+          <main
+            className="app-backdrop flex-1 overflow-hidden relative"
+            style={{ "--app-photo": `url(${heroPhoto})` } as React.CSSProperties}
+          >
             {isMobile && (
               // Pages reserve this corner with `pl-12 md:pl-0` on their header
               // rule; without that the button landed on top of the page icon.

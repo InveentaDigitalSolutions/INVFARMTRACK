@@ -230,6 +230,26 @@
   }
   /* Cards read white on the site; glass at .72 over Paper came out warm-grey.
      The frosted quality stays, the colour does not. */
+  /* The site's card is two-tone: an Ivory media zone carrying a lime radial
+     behind its subject, then a white body under a hairline. That is what
+     stops its light sections reading as a field of flat panels — the app's
+     cards were one tone throughout. Values are the site's own:
+       .pcard        { background: var(--bg-3) }
+       .pcard__media { radial-gradient(70% 70% at 50% 65%,
+                       rgba(196,217,62,.16), transparent 72%) } */
+  .card-zone {
+    background-color: var(--color-sand-100);
+    background-image:
+      radial-gradient(70% 70% at 50% 65%, rgba(196, 217, 62, 0.16), transparent 72%);
+    border-bottom: 1px solid var(--color-sand-200);
+  }
+  .dark .card-zone {
+    background-color: #0e1b15;
+    background-image:
+      radial-gradient(70% 70% at 50% 65%, rgba(196, 217, 62, 0.10), transparent 72%);
+    border-bottom-color: rgba(242, 239, 230, 0.12);
+  }
+
   /* The site's --glass-2: rgba(255,255,255,.72). Nearly every panel on it is
      this — .why__card, .sell__card, .flight, .form, the nav — a translucent
      white over Paper that resolves to a soft off-white. Solid #FFFFFF is
@@ -274,14 +294,37 @@
      that fades to --bg, and the lime glow off one corner. It is what the
      glass cards sit on, and the reason they read as glass. When a photo is
      available it takes the first layer's place; nothing else changes. */
+  /* Flat Paper and the one lime radial the site uses. The green-black wash
+     that stood here was standing in for the hero photograph; the photograph
+     is below now, so the stand-in goes. */
   .app-backdrop {
     background-color: var(--color-sand-50);
     background-image:
-      radial-gradient(60% 45% at 18% -8%, rgba(11, 21, 16, 0.34), transparent 70%),
-      radial-gradient(45% 40% at 92% 12%, rgba(196, 217, 62, 0.18), transparent 70%),
-      linear-gradient(to bottom, rgba(238, 235, 226, 0.6) 0%, var(--color-sand-50) 55%);
+      radial-gradient(50% 50% at 88% 6%, rgba(196, 217, 62, 0.16), transparent 70%);
     background-repeat: no-repeat;
+    position: relative;
+    isolation: isolate;
   }
+  /* The photograph, treated as the site treats its hero: blur(14px)
+     saturate(.8), scale 1.08, .26 opacity — its own values — faded into the
+     ground so it reads as depth rather than as a picture. */
+  .app-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: min(46vh, 420px);
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--app-photo);
+    background-size: cover;
+    background-position: 50% 42%;
+    filter: blur(14px) saturate(0.8);
+    opacity: 0.26;
+    transform: scale(1.08);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+  }
+  .dark .app-backdrop::before { opacity: 0.2; }
   /* Dark is the site's dark: --bg #0A1410, a green-black, not navy. */
   .dark .app-backdrop {
     background-color: #0a1410;
