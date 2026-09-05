@@ -639,7 +639,7 @@ export default function FormModal({
                 <button
                   type="submit"
                   className="btn-primary px-5 py-2.5 text-[13px]
-                             hover:bg-navy-700 cursor-pointer transition-colors shadow-sm
+                             cursor-pointer transition-colors
                              focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/50"
                 >
                   {isEdit ? "Update" : submitLabel}

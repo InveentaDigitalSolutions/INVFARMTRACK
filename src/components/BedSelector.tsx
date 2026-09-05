@@ -170,7 +170,7 @@ export default function BedSelector({ selected, onChange, multiSelect = true, la
               </button>
             );
           })}
-          <button type="button" onClick={selectAllVisible} className="px-3 py-1.5 text-[11px] font-semibold rounded-lg border border-lime-300 text-lime-700 bg-lime-50 hover:bg-lime-100 cursor-pointer">
+          <button type="button" onClick={selectAllVisible} className="px-3 py-1.5 text-[11px] font-semibold rounded-lg border border-sand-300 text-navy-700 bg-white hover:bg-sand-100 cursor-pointer">
             {availableBeds.every((b) => selected.includes(b.id)) ? "Deselect All" : "Select All"}
           </button>
         </div>

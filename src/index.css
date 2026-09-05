@@ -706,13 +706,13 @@
  * rules rewrite utility colours, and a class they do not know about survives.
  */
 .chip-selected {
-  background-color: #1f2f42;
-  border-color: #1f2f42;
+  background-color: #10201a;
+  border-color: #10201a;
   color: #ffffff;
 }
 .chip-selected:hover {
-  background-color: #2c3e55;
-  border-color: #2c3e55;
+  background-color: #1a3128;
+  border-color: #1a3128;
 }
 /* On a dark ground navy is the ground, so the accent carries selection. */
 .dark .chip-selected,
