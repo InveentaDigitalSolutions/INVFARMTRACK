@@ -379,7 +379,7 @@ export default function ShipmentDetail({
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card sticky bottom-4 z-10 flex items-center gap-3 p-3 rounded-[22px] shadow-[0_30px_60px_-30px_rgba(21,31,45,0.35)] text-navy-900"
+          className="glass-card sticky bottom-4 z-10 flex items-center gap-3 p-3 rounded-[22px] shadow-[0_14px_28px_-20px_rgba(21,31,45,0.18)] text-navy-900"
         >
           <UserCheck className="w-5 h-5 text-green-600 shrink-0" />
           <span className="text-sm font-medium">{selectedBoxes.size} box{selectedBoxes.size > 1 ? "es" : ""} selected</span>

@@ -159,8 +159,8 @@
   --radius-xl: 22px;
   --radius-2xl: 22px;
 
-  --shadow-card: 0 30px 60px -30px rgba(21, 31, 45, 0.35);
-  --shadow-frame: 0 50px 90px -40px rgba(21, 31, 45, 0.45);
+  --shadow-card: 0 14px 28px -20px rgba(21, 31, 45, 0.18);
+  --shadow-frame: 0 22px 44px -28px rgba(21, 31, 45, 0.24);
 }
 
 /* A horizontal tab row scrolls on a phone; its scrollbar is noise on top of
@@ -259,17 +259,17 @@
   .card-sheet {
     background: #ffffff;
     border: 1px solid rgba(21, 31, 45, 0.10);
-    box-shadow: 0 50px 90px -40px rgba(21, 31, 45, 0.45);
+    box-shadow: 0 22px 44px -28px rgba(21, 31, 45, 0.24);
   }
   .dark .card-sheet {
     background: #10201a;
     border-color: rgba(242, 239, 230, 0.14);
-    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 22px 44px -28px rgba(0, 0, 0, 0.45);
   }
 
   .glass-card {
     background: #ffffff;
-    box-shadow: 0 30px 60px -30px rgba(21, 31, 45, 0.35);
+    box-shadow: 0 14px 28px -20px rgba(21, 31, 45, 0.18);
     backdrop-filter: blur(18px) saturate(1.2);
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     border: 1px solid var(--color-glass-line);
@@ -283,7 +283,7 @@
     }
   }
   .dark .glass { background: rgba(16, 32, 26, 0.55); border-color: rgba(242, 239, 230, 0.14); }
-  .dark .glass-card { background: rgba(16, 32, 26, 0.75); border-color: rgba(242, 239, 230, 0.14); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
+  .dark .glass-card { background: rgba(16, 32, 26, 0.75); border-color: rgba(242, 239, 230, 0.14); box-shadow: 0 14px 28px -20px rgba(0, 0, 0, 0.4); }
 
   /* --- The backdrop, from the site's hero -------------------------------
      Depth on brotonverde.com comes from a blurred shadehouse photograph
@@ -319,10 +319,10 @@
     background-size: cover;
     background-position: 50% 42%;
     filter: blur(14px) saturate(0.8);
-    opacity: 0.26;
+    opacity: 0.2;
     transform: scale(1.08);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 55%, transparent 100%);
   }
   .dark .app-backdrop::before { opacity: 0.2; }
   /* Dark is the site's dark: --bg #0A1410, a green-black, not navy. */

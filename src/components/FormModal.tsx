@@ -574,7 +574,7 @@ export default function FormModal({
           >
             <form
               onSubmit={handleSubmit}
-              className="glass-card w-full max-w-2xl rounded-[22px] shadow-[0_50px_90px_-40px_rgba(21,31,45,0.45)] mb-8"
+              className="glass-card w-full max-w-2xl rounded-[22px] shadow-[0_22px_44px_-28px_rgba(21,31,45,0.24)] mb-8"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
