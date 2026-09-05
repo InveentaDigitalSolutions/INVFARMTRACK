@@ -197,7 +197,7 @@ export default function InventoryPage() {
                   icon={PackageSearch}
                   context={`${stockKpi.valued} carry a value`}
                 />
-                <StatCard variant="hero"
+                <StatCard
                   label="Below reorder"
                   value={`${low.length}`}
                   icon={TriangleAlert}
@@ -348,7 +348,7 @@ export default function InventoryPage() {
   return (
     <PageShell title="Inventory" subtitle="Inputs and raw materials" icon={PackageSearch}>
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <StatCard variant="hero" label="Inputs" value={inputs.length} icon={FlaskConical} />
+        <StatCard label="Inputs" value={inputs.length} icon={FlaskConical} />
         <StatCard
           label="Active"
           value={inputs.filter((i) => (i as { active?: boolean }).active !== false).length}

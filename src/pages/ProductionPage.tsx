@@ -1031,7 +1031,7 @@ export default function ProductionPage() {
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard variant="hero" label="Active Plantings" value={plantings.filter((p) => !String((p as { endDate?: unknown }).endDate ?? "")).length} icon={Leaf} />
         <StatCard label="Treatments (month)" value={treatments.length} icon={Bug} />
-        <StatCard variant="hero" label="Water Used (L)" value={irrigation.reduce((s, i) => s + (i.liters ?? 0), 0).toLocaleString()} icon={Droplets} />
+        <StatCard label="Water Used (L)" value={irrigation.reduce((s, i) => s + (i.liters ?? 0), 0).toLocaleString()} icon={Droplets} />
         <StatCard label="Harvested" value={harvest.reduce((s, h) => s + (h.qty ?? 0), 0).toLocaleString()} icon={Scissors} />
       </motion.div>
 
