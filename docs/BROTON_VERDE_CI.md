@@ -200,7 +200,9 @@ Radius    22px cards · 16px tiles · pill buttons
 
 Two places where the app deliberately departs from the site, both on Santiago's instruction:
 
-- **Primary button on light is Navy `#151F2D`**, the colour of `Broton`, rather than Moss.
-  The CI above says Moss; the app follows the explicit instruction of 2026-09-04.
+- **The one dark in light mode is Shade 2 `#10201A`**, the dark green of the hero card —
+  the primary button, the active navigation item and the empty-state marks all use it.
+  The CI above says Moss `#2F6B3C` for buttons on light; the app follows Santiago's
+  instruction of 2026-09-05, which also replaced an earlier choice of Navy `#151F2D`.
 - **Body text is Inter Tight 400** at the app's operational sizes, not 300 at 17px — a screen
   of tables needs the weight.
