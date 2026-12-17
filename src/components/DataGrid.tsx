@@ -73,7 +73,7 @@ export default function DataGrid({
           {onAdd && (
             <button
               onClick={onAdd}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold text-navy-900
+              className="flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold
                          btn-primary rounded-lg transition-colors cursor-pointer shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />

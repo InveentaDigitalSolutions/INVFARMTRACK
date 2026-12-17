@@ -170,7 +170,7 @@ export default function ShipmentDetail({
         {shipment.boxes.length > 0 && (
           <button
             onClick={() => setShowInvoice(true)}
-            className="flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-navy-900
+            className="flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold
                        btn-primary rounded-lg transition-colors cursor-pointer shadow-sm shrink-0"
           >
             <FileText className="w-4 h-4" />

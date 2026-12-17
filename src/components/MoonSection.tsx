@@ -135,7 +135,7 @@ export default function MoonSection({ dateISO }: { dateISO?: string }) {
             )}
           </p>
 
-          <div className="flex bg-sand-100 rounded-lg p-0.5 shrink-0" role="group" aria-label="Range">
+          <div className="segmented flex bg-sand-100 p-0.5 shrink-0" role="group" aria-label="Range">
             {RANGES.map((r) => (
               <button
                 key={r.key}

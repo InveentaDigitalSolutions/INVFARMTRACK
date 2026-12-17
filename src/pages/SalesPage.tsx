@@ -598,7 +598,7 @@ export default function SalesPage() {
                 </button>
                 <button
                   onClick={() => setShowImport(true)}
-                  className="flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-navy-900
+                  className="flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold
                              btn-primary rounded-lg cursor-pointer shadow-sm"
                 >
                   <Upload className="w-4 h-4" />

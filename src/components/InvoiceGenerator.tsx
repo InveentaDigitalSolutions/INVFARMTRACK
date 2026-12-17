@@ -74,8 +74,10 @@ function getWeekNumber(date: string): number {
 }
 
 function addDays(date: string, days: number): string {
+  // UTC on both sides — see bedState.ts: local setDate() across a clock change
+  // comes back a day short.
   const d = new Date(date);
-  d.setDate(d.getDate() + days);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
@@ -535,7 +537,7 @@ export default function InvoiceGenerator({
             <div className="flex w-full justify-end">
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 text-[13px] font-semibold text-navy-900 btn-primary rounded-lg cursor-pointer"
+                className="px-5 py-2.5 text-[13px] font-semibold btn-primary rounded-lg cursor-pointer"
               >
                 Done
               </button>

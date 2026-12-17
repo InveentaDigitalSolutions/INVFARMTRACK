@@ -449,7 +449,7 @@ function ViewSwitch<T extends string>({ views, value, onChange, label }: {
   label: string;
 }) {
   return (
-    <div className="flex bg-sand-100 rounded-lg p-0.5 w-fit" role="group" aria-label={label}>
+    <div className="segmented flex bg-sand-100 p-0.5 w-fit" role="group" aria-label={label}>
       {views.map((v) => (
         <button
           key={v.id}
