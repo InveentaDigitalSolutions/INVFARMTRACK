@@ -9,7 +9,7 @@
  * Cost per thousand cuttings is the figure that decides whether a crew is
  * worth what it is paid, and it is the one nobody could see.
  */
-import { inWeekOf, isoWeek, ranked, sum } from "./period";
+import { inWeekOf, isoWeek, parseDay, ranked, sum } from "./period";
 
 export interface Timesheet {
   worker?: string;
@@ -134,8 +134,8 @@ export function weeklyHours(timesheets: Timesheet[], today = new Date(), weeks =
     const w = isoWeek(d);
     return sum(
       timesheets.filter((t) => {
-        const td = t.date ? new Date(String(t.date)) : null;
-        return td && !Number.isNaN(td.getTime()) && isoWeek(td) === w && td.getFullYear() === d.getFullYear();
+        const td = parseDay(t.date);
+        return td && isoWeek(td) === w && td.getFullYear() === d.getFullYear();
       }),
       (t) => t.hours
     );

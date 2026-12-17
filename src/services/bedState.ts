@@ -122,8 +122,10 @@ export function bedStatuses(input: {
 
     let expectedHarvest = "";
     if (planted && cycle) {
+      // UTC on both sides: local setDate() across a clock change loses an hour
+      // and toISOString() then reports the day before.
       const d = new Date(planted);
-      d.setDate(d.getDate() + cycle * 7);
+      d.setUTCDate(d.getUTCDate() + cycle * 7);
       expectedHarvest = d.toISOString().slice(0, 10);
     }
 

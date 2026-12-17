@@ -7,6 +7,22 @@
  * comparison is the point, not an extra.
  */
 
+/**
+ * A stored day as a local calendar date.
+ *
+ * `new Date("2026-08-24")` is midnight UTC, which in Honduras is still the
+ * evening of the 23rd — so a Monday timesheet was counted in the week before,
+ * and nobody saw it while the app was only ever run from Europe. A date-only
+ * string is a day on the nursery's calendar, not an instant, and is read as one.
+ */
+export function parseDay(date: string | undefined): Date | null {
+  if (!date) return null;
+  const s = String(date);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(s);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 /** ISO week number, which is how the nursery counts: pruning, counts, demand. */
 export function isoWeek(d: Date): number {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -37,9 +53,8 @@ export function daysFrom(date: string | undefined, today = new Date()): number |
 
 /** True when `date` falls in the same ISO week and year as `today`. */
 export function inWeekOf(date: string | undefined, today: Date): boolean {
-  if (!date) return false;
-  const d = new Date(String(date));
-  if (Number.isNaN(d.getTime())) return false;
+  const d = parseDay(date);
+  if (!d) return false;
   return isoWeek(d) === isoWeek(today) && d.getFullYear() === today.getFullYear();
 }
 

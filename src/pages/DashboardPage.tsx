@@ -33,6 +33,7 @@ import RankedBars from "../components/RankedBars";
 import VarietyFulfilment from "../components/VarietyFulfilment";
 import { useFeeds } from "../hooks/useFeeds";
 import { FEED_LOOK } from "../services/feedState";
+import { parseDay } from "../services/period";
 
 const container = {
   hidden: {},
@@ -225,11 +226,11 @@ export default function DashboardPage() {
                       that is what would put the wrong number on an invoice. */}
                   <span className="hidden sm:inline text-[10px] text-navy-400 whitespace-nowrap">
                     {fxLive ? "BCH" : "No rate stored"} ·{" "}
-                    {new Date(exchangeRate.dateISO).toLocaleDateString("en-GB", {
+                    {parseDay(exchangeRate.dateISO)?.toLocaleDateString("en-GB", {
                       day: "2-digit",
                       month: "short",
                       year: "numeric",
-                    })}
+                    }) ?? "—"}
                     {rateFeed && rateFeed.status !== "live" ? ` · ${rateFeed.detail}` : ""}
                   </span>
                 </span>

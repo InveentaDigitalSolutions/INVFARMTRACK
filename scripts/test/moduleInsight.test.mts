@@ -24,7 +24,7 @@ console.log('\n— period —')
 eq('no baseline means no percentage', changePct(10, 0), undefined)
 eq('a rise is positive', changePct(120, 100), 20)
 eq('a fall is negative', changePct(80, 100), -20)
-eq('ISO week of a known date', isoWeek(new Date('2026-01-05T00:00:00Z')), 2)
+eq('ISO week of a known date', isoWeek(new Date(2026, 0, 5)), 2)
 eq('a due date in the past is negative', daysFrom('2026-08-20', TODAY), -6)
 eq('no date is not zero days', daysFrom(undefined, TODAY), null)
 
